@@ -1877,25 +1877,27 @@ sub _parse_xml_file
 {
 	my ($self, $path) = @_;
 
+	# Read first so the entity check runs before any parser sees the text
+	my $xml_raw = eval { read_file($path) };
+	return unless defined($xml_raw);
+	if($xml_raw =~ $_XXE_ENTITY) {
+		Carp::carp(ref($self) . ": skipping $path: XML external entity declarations not permitted");
+		return;
+	}
+
 	my $parsed;
 	if($self->_load_driver('XML::Simple', ['XMLin'])) {
-		# Read first so the entity check runs before any parser sees the text
-		my $xml_raw = eval { read_file($path) };
-		if(defined($xml_raw) && ($xml_raw =~ $_XXE_ENTITY)) {
-			Carp::carp(ref($self) . ": skipping $path: XML external entity declarations not permitted");
-		} elsif(defined($xml_raw)) {
-			my $err;
-			($parsed, $err) = $self->_xmlin($xml_raw);
-			if($err) {
-				$self->_report_parse_failure('XML', $path, $err);
-				undef $parsed;
-			}
+		my $err;
+		($parsed, $err) = $self->_xmlin($xml_raw);
+		if($err) {
+			$self->_report_parse_failure('XML', $path, $err);
+			undef $parsed;
 		}
 	}
 	return $parsed if($parsed);
 	# XML::PP is only the fallback when XML::Simple produced nothing at all
 	return if(defined($parsed));
-	return $self->_load_driver('XML::PP') ? $self->_parse_xml_pp(scalar(read_file($path))) : undef;
+	return $self->_load_driver('XML::PP') ? $self->_parse_xml_pp($xml_raw) : undef;
 }
 
 # Purpose:      Parse an INI file.
@@ -2060,11 +2062,13 @@ sub _parse_xml_text
 {
 	my ($self, $path, $text) = @_;
 
+	# Refused whichever parser would have read it
+	if($text =~ $_XXE_ENTITY) {
+		Carp::carp(ref($self) . ": skipping $path: XML external entity declarations not permitted");
+		return;
+	}
+
 	if($self->_load_driver('XML::Simple', ['XMLin'])) {
-		if($text =~ $_XXE_ENTITY) {
-			Carp::carp(ref($self) . ": skipping $path: XML external entity declarations not permitted");
-			return;
-		}
 		# Parse first; only a failure justifies trying Config::General
 		my ($xml_data, $xml_err) = $self->_xmlin($text);
 		if($xml_data) {
@@ -3908,10 +3912,11 @@ sub _parse_config_string
 			$data = decode_json($raw);
 
 		} elsif($filename =~ /\.xml$/i) {
-			if($self->_load_driver('XML::Simple', ['XMLin'])) {
-				if($raw !~ $_XXE_ENTITY) {
-					$data = XMLin(\$raw, ForceArray => 0, KeyAttr => []);
-				}
+			if($raw =~ $_XXE_ENTITY) {
+				# Refused whichever parser would have read it
+				Carp::carp(ref($self) . ": skipping $label: XML external entity declarations not permitted");
+			} elsif($self->_load_driver('XML::Simple', ['XMLin'])) {
+				$data = XMLin(\$raw, ForceArray => 0, KeyAttr => []);
 			} elsif($self->_load_driver('XML::PP')) {
 				my $pp = XML::PP->new();
 				if(my $tree = $pp->parse(\$raw)) {

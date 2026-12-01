@@ -166,22 +166,49 @@ subtest 'malformed XML config_file is skipped, not fatal' => sub {
 	is($cfg->get('k'), 'v', 'data survives a broken file');
 };
 
-subtest 'external entity is refused in a config_file' => sub {
-	# Only the XML::Simple path checks for entity declarations; XML::PP does not
-	# expand entities, so without XML::Simple there is nothing to refuse.
-	test_needs 'XML::Simple';
+# A document that declares an external entity, which must never be parsed
+my $XXE_DOCUMENT = qq{<?xml version="1.0"?>\n<!DOCTYPE c [<!ENTITY x SYSTEM "file:///etc/passwd">]>\n<config><a>&x;</a></config>\n};
+
+# Offer the document three ways, and expect it refused each time
+sub _xxe_refused_everywhere
+{
+	my $label = $_[0];
 
 	my $dir = tempdir(CLEANUP => 1);
-	my $file = File::Spec->catfile($dir, 'xxe.xml');
-	open(my $out, '>', $file) or die $!;
-	print {$out} qq{<?xml version="1.0"?>\n<!DOCTYPE c [<!ENTITY x SYSTEM "file:///etc/passwd">]>\n<config><a>&x;</a></config>\n};
-	close $out;
+	foreach my $name ('xxe.xml', 'base.xml') {
+		open(my $out, '>', File::Spec->catfile($dir, $name)) or die $!;
+		print {$out} $XXE_DOCUMENT;
+		close $out;
+	}
 
-	my ($cfg, $warnings) = _quietly(sub {
-		Config::Abstraction->new(config_dirs => [''], config_file => $file, data => { k => 'v' });
-	});
-	like(join('', @{$warnings}), qr/external entity/, 'entity declaration warned about');
-	ok(!defined($cfg->get('a')), 'entity content never loaded');
+	my %offered = (
+		'config_file' => sub { Config::Abstraction->new(config_dirs => [''], config_file => File::Spec->catfile($dir, 'xxe.xml'), data => { k => 'v' }) },
+		'base.xml'    => sub { Config::Abstraction->new(config_dirs => [$dir], data => { k => 'v' }) },
+		'data_handle' => sub { Config::Abstraction->new(config_dirs => [], data_handle => _handle($XXE_DOCUMENT), data => { k => 'v' }) },
+	);
+	foreach my $how (sort keys %offered) {
+		my ($cfg, $warnings) = _quietly($offered{$how});
+		like(join('', @{$warnings}), qr/external entity/, "$label: $how: entity declaration warned about");
+		ok(defined($cfg) && !defined($cfg->get('a')), "$label: $how: entity content never loaded");
+	}
+	return;
+}
+
+subtest 'external entity is refused, with XML::Simple' => sub {
+	test_needs 'XML::Simple';
+	_xxe_refused_everywhere('XML::Simple');
+};
+
+subtest 'external entity is refused, with only XML::PP' => sub {
+	test_needs 'XML::PP';
+	test_needs 'Test::Without::Module';
+
+	# XML::Simple may already be loaded by an earlier subtest; make it unloadable
+	local %INC = %INC;
+	delete $INC{'XML/Simple.pm'};
+	Test::Without::Module->import('XML::Simple');
+	_xxe_refused_everywhere('XML::PP');
+	Test::Without::Module->unimport('XML::Simple');
 };
 
 done_testing();

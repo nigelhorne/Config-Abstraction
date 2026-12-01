@@ -7,6 +7,12 @@ Revision history for Config::Abstraction - Merge and manage configuration data f
 	  Config::General) are now tried instead of the file being dropped.
 
 	[ Security ]
+	- The XML external entity guard now also protects the XML::PP paths.  It
+	  used to exist only where XML::Simple was used, so a file declaring an
+	  <!ENTITY ... SYSTEM|PUBLIC> was refused with XML::Simple installed but
+	  parsed without a warning when only XML::PP was available (and a refused
+	  base.xml was then handed to XML::PP anyway).  Entity declarations are now
+	  refused, with a warning, before any parser is chosen.
 	- Optional modules are loaded with a path require rather than a string
 	  eval, so a driver name can never be evaluated as code.
 	- The STDERR duplication around Config::Abstract is a three-argument open
