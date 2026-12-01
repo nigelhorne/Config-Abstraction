@@ -942,7 +942,7 @@ sub new
 	if(my $logger = $self->{'logger'}) {
 		if(!Scalar::Util::blessed($logger)) {
 			# Don't call $self->_load_driver('Log::Abstraction') as it can make a call to logger, which is yet to be set up
-			eval "require Log::Abstraction";
+			eval { require Log::Abstraction; 1 };
 			if($@) {
 				carp(ref($self), ": Log::Abstraction failed to load: $@, disabling logging");
 				if(ref($logger) eq 'ARRAY') {
@@ -1671,7 +1671,7 @@ sub _load_config
 									# Apache-style <block>...</block> looks like XML.  Real XML, which
 									# starts with a declaration, is never second-guessed.
 									my $general = ($data !~ /^\s*<\?xml/) ? $self->_load_config_general($path, $data) : undef;
-									die $xml_err unless($general);
+									croak($xml_err) unless($general);
 									$data = $general;
 									$self->{'type'} = 'Config::General';
 								}
@@ -1781,7 +1781,7 @@ sub _load_config
 								if((!$data) || (ref($data) ne 'HASH')) {
 									if($self->_load_driver('Config::Abstract')) {
 										# Handle RT#164587
-										open my $oldSTDERR, '>&STDERR';
+										open(my $oldSTDERR, '>&', \*STDERR) or croak(ref($self), ": cannot duplicate STDERR: $!");
 										close STDERR;
 										eval { $data = Config::Abstract->new($path) };
 										my $err = $@;
@@ -1817,7 +1817,7 @@ sub _load_config
 											undef $auto_err;
 										}
 									}
-									die $auto_err if($auto_err);
+									croak($auto_err) if($auto_err);
 								}
 							}
 						}
@@ -2855,7 +2855,10 @@ sub _load_driver
 	return 1 if($self->{'loaded'}{$driver});
 	return 0 if($self->{'failed'}{$driver});
 
-	eval "require $driver";
+	# Block eval of a file path: no string-eval, so an odd driver name cannot inject code
+	my $driver_file = "$driver.pm";
+	$driver_file =~ s{::}{/}g;
+	eval { require $driver_file; 1 };
 	if($@) {
 		if(my $logger = $self->{'logger'}) {
 			$logger->warn(ref($self), ": $driver failed to load: $@");
@@ -3929,7 +3932,7 @@ the default.  Workaround: set C<sep_char> to a character not present in any key.
 =item * B<Data::Reuse fixation disabled>
 
 The C<Data::Reuse::fixate()> call inside C<get()> is currently a no-op because the
-behaviour of C<Crypt::Storable::dclone> differs between Linux and macOS in a way
+behaviour of C<Storable::dclone> differs between Linux and macOS in a way
 that cannot be resolved portably (RT#100461).  Hash values returned by C<get()> are
 mutable references, not read-only copies.
 

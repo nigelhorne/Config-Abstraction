@@ -429,6 +429,15 @@ subtest '_load_driver() - returns false for nonexistent module' => sub {
 	ok(!$result, '_load_driver returns false for missing module');
 };
 
+subtest '_load_driver() - driver name is never evaluated as code' => sub {
+	my $cfg = _make_cfg();
+	our $injected = 0;
+	# A string-eval of this name would run the statement; a path require cannot
+	my $result = $cfg->_load_driver('Scalar::Util; $main::injected = 1');
+	ok(!$result, 'odd driver name fails to load');
+	is($injected, 0, 'name was not evaluated as code');
+};
+
 subtest '_load_driver() - caches failed load' => sub {
 	my $cfg = _make_cfg();
 	$cfg->_load_driver('No::Such::Module::XYZ');
