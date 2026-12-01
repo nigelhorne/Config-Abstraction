@@ -37,11 +37,11 @@ Config::Abstraction - Merge and manage configuration data from different sources
 
 =head1 VERSION
 
-Version 0.43
+Version 0.44
 
 =cut
 
-our $VERSION = '0.43';
+our $VERSION = '0.44';
 
 =head1 SYNOPSIS
 
@@ -635,6 +635,24 @@ or a filename.
 
 A synonym of C<config_dirs>.
 
+=item * C<required>
+
+When true, C<new()> croaks instead of returning C<undef> if no configuration
+is found.  The message names the configuration files it looked for and the
+directories it searched, so a mistyped C<config_dirs> entry or a file in the
+wrong place is visible without adding debugging output:
+
+  my $config = Config::Abstraction->new(
+      config_dirs => ['/etc/myapp'],
+      required    => 1,
+  );
+  # dies with: Config::Abstraction: no configuration found: searched for
+  #   base.yaml, base.yml, ... in /etc/myapp
+
+False by default: C<new()> returns C<undef> when nothing is found, as described
+under L</COMMON PITFALLS>.  With C<lazy =E<gt> 1> the croak is deferred to the
+first accessor call, in the same way as schema validation.
+
 =item * C<sep_char>
 
 The separator in keys.
@@ -757,7 +775,8 @@ C<data> was supplied, so a missing config is caught at the point of construction
 In lazy mode, C<new()> always returns a blessed object.  If the configuration
 directories do not exist, the files are missing, or the prefix is wrong, you will
 not find out until the first accessor call - which may be deep inside your business
-logic, far from where the object was created.
+logic, far from where the object was created.  With C<required =E<gt> 1> that
+first accessor call croaks, naming the files and directories that were searched.
 
   # Problem: the typo in config_dirs goes unnoticed until runtime
   my $cfg = Config::Abstraction->new(
@@ -827,15 +846,19 @@ If just one argument is given, it is assumed to be the name of a file.
   include_max_depth   -- INTEGER  -- deepest include nesting (default 10)
   interpolate         -- BOOLEAN  -- expand ${...} references (default 0)
   interpolate_strict  -- BOOLEAN  -- croak on an unresolved reference (default 1)
+  required            -- BOOLEAN  -- croak when no configuration is found (default 0)
 
 =head4 Output
 
   Config::Abstraction object, or undef when no configuration was found and
-  lazy is not set.
+  lazy is not set.  When required is true, a croak is raised instead of
+  returning undef (in lazy mode the croak comes from the first accessor).
 
 =head3 MESSAGES
 
   croaks   encryption_key_file does not exist
+  croaks   no configuration found: the files and directories searched
+           (when required is true)
   croaks   invalid environment name
   croaks   an include outside the permitted directories, a circular include,
            or includes nested more than include_max_depth deep
@@ -941,6 +964,13 @@ sub new
 
 	$self->_load_config();
 
+	# With required => 1 a missing configuration is fatal.  Reported before
+	# validation, so the message is about the files that were not found rather
+	# than about keys that never had a chance to be loaded.
+	if($self->{'required'} && !$self->_config_found()) {
+		Carp::croak($self->_no_config_message());
+	}
+
 	if(my $schema = $params->{'schema'}) {
 		$self->{'config'} = Params::Validate::Strict::validate_strict(schema => $schema, input => $self->{'config'});
 	}
@@ -957,6 +987,41 @@ sub new
 	return undef;
 }
 
+# True when at least one configuration key was loaded from any source.
+sub _config_found
+{
+	my $self = shift;
+	my $config = $self->{'config'};
+
+	return (defined($config) && (ref($config) eq 'HASH') && scalar(keys %{$config})) ? 1 : 0;
+}
+
+# The message for a required => 1 constructor that found nothing.  Naming the
+# files and directories that were searched turns "it returned undef" into a
+# diagnosis: a typo in config_dirs, a wrong env_prefix, or an override file put
+# in the wrong directory can all be seen at once.
+sub _no_config_message
+{
+	my $self = shift;
+
+	my @files = @{$self->{'_searched_files'} // []};
+	my @named = ($self->{'config_file'}, @{$self->{'config_files'} // []});
+	if(my $script = $self->{'script_name'}) {
+		unshift @named, 'default', $script, "$script.cfg", "$script.conf", "$script.config";
+	}
+	push @files, grep { defined($_) && length($_) } @named;
+
+	# '' and File::Spec->curdir() both mean the current directory.
+	my @dirs = map { (defined($_) && length($_)) ? $_ : File::Spec->curdir() }
+		@{$self->{'_searched_dirs'} // []};
+
+	# There is always at least one file name (the base.* and local.* tiers).
+	my $file_list = join(', ', @files);
+	my $dir_list  = @dirs ? join(', ', @dirs) : '(no directories)';
+
+	return ref($self) . ": no configuration found: searched for $file_list in $dir_list";
+}
+
 # Trigger deferred loading when the object was constructed with lazy => 1.
 # Safe to call unconditionally: it is a no-op once loading has completed.
 sub _ensure_loaded
@@ -965,6 +1030,9 @@ sub _ensure_loaded
 	return unless $self->{'lazy'};    # fast-path: not a lazy object
 	delete $self->{'lazy'};           # prevent re-entry on recursive calls
 	$self->_load_config();
+	if($self->{'required'} && !$self->_config_found()) {
+		Carp::croak($self->_no_config_message());
+	}
 	if(my $schema = delete $self->{'_lazy_schema'}) {
 		$self->{'config'} = Params::Validate::Strict::validate_strict(schema => $schema, input => $self->{'config'});
 	}
@@ -1365,6 +1433,9 @@ sub _load_config
 			push @dirs, File::Spec->curdir();
 		}
 	}
+	# Remember what was searched, so that required => 1 can report it.
+	$self->{'_searched_dirs'}  = [ @dirs ];
+	$self->{'_searched_files'} = [ @_file_list ];
 	for my $dir (@dirs) {
 		next if(!defined($dir));
 
@@ -3379,6 +3450,8 @@ found and no C<data> argument was supplied.  Every caller must check the return 
 
 Forgetting the check leads to a cryptic "Can't call method on undef" error later,
 with a stack trace that points to C<get()> rather than to the missing config file.
+Pass C<required =E<gt> 1> to have C<new()> croak instead, naming the files and
+directories it searched (see L</new>).
 
 =head2 2. merge_defaults() requires a named argument, not a bare hashref
 

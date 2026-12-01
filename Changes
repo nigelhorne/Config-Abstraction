@@ -1,5 +1,16 @@
 Revision history for Config::Abstraction - Merge and manage configuration data from different sources
 
+0.44
+	[ Enhancements ]
+	- New required option: when no configuration is found, new() croaks with
+	  the file names and directories it searched instead of returning undef,
+	  so a mistyped config_dirs entry or a file in the wrong place is diagnosed
+	  where the object is created.  The default is unchanged: without required
+	  new() still returns undef.  With lazy => 1 the croak is deferred to the
+	  first accessor call, in the same way as schema validation.
+	- New tests in t/unit.t cover the croak, its message, the deferred lazy
+	  form, and the unchanged default.
+
 0.43	Tue Nov 17 09:40:47 AM EST 2026
 	[ Behaviour Changes ]
 	- A base.conf, local.conf (or base.{env}.conf, local.{env}.conf) in a

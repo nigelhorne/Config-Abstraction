@@ -57,6 +57,10 @@ Readonly::Scalar my $INI_FILENAME	=> 'base.ini';
 # The final assertion fails if any entry survives uncovered.
 # ---------------------------------------------------------------------------
 my %ledger = (
+	'new: required croaks when no config found'		=> 1,
+	'new: required leaves successful construction alone'	=> 1,
+	'new: required reports searched dirs and files'	=> 1,
+	'new: required with lazy defers croak to first access'	=> 1,
 	'new: returns blessed object on success'		=> 1,
 	'new: returns undef for empty config'			=> 1,
 	'new: single-arg filename form'				=> 1,
@@ -1181,6 +1185,60 @@ subtest 'new() - lazy defers schema validation until first accessor call' => sub
 	ok(defined($cfg) && blessed($cfg), 'lazy: blessed object returned despite bad schema');
 	throws_ok { $cfg->get('port') } qr/.+/, 'lazy: schema failure raised on first get()';
 	delete $ledger{'new: lazy defers schema validation to first access'};
+};
+
+# ===========================================================================
+# new() -- required option
+# POD: croaks with the files and directories searched instead of returning undef
+# ===========================================================================
+
+subtest 'new() - required => 1 croaks when no configuration is found' => sub {
+	my $dir = tempdir(CLEANUP => 1);
+
+	my $err;
+	eval {
+		Config::Abstraction->new(config_dirs => [$dir], required => 1);
+		1;
+	} or $err = $@;
+
+	ok(defined($err) && length($err), 'required: constructor croaks');
+	like($err, qr/no configuration found/i, 'required: message says no configuration was found');
+	like($err, qr/\Q$dir\E/, 'required: message names the directory searched');
+	like($err, qr/base\.yaml/, 'required: message names the files searched');
+	like($err, qr/local\.yaml/, 'required: message names the local.* tier too');
+	delete $ledger{'new: required croaks when no config found'};
+	delete $ledger{'new: required reports searched dirs and files'};
+};
+
+subtest 'new() - required leaves a successful construction unchanged' => sub {
+	my $dir = tempdir(CLEANUP => 1);
+	_write_file($dir, $YAML_FILENAME, "appname: requiredtest\n");
+
+	my $cfg = Config::Abstraction->new(config_dirs => [$dir], required => 1);
+	ok(defined($cfg), 'required: object returned when config is found');
+	is($cfg->get('appname'), 'requiredtest', 'required: configuration readable');
+	delete $ledger{'new: required leaves successful construction alone'};
+};
+
+subtest 'new() - without required, new() still returns undef when nothing is found' => sub {
+	my $dir = tempdir(CLEANUP => 1);
+	my $cfg = Config::Abstraction->new(config_dirs => [$dir]);
+	ok(!defined($cfg), 'default: new() still returns undef for a missing config');
+};
+
+subtest 'new() - required with lazy => 1 defers the croak to the first accessor' => sub {
+	my $cfg;
+	lives_ok {
+		$cfg = Config::Abstraction->new(
+			config_dirs => [],
+			lazy        => 1,
+			required    => 1,
+		);
+	} 'required + lazy: construction does not die';
+	ok(blessed($cfg), 'required + lazy: blessed object returned');
+	throws_ok { $cfg->get('anything') } qr/no configuration found/i,
+		'required + lazy: first accessor croaks';
+	delete $ledger{'new: required with lazy defers croak to first access'};
 };
 
 # ===========================================================================

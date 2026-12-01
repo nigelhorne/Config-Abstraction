@@ -4,7 +4,7 @@ Config::Abstraction - Merge and manage configuration data from different sources
 
 ## Version
 
-Version 0.43
+Version 0.44
 
 ## Synopsis
 
@@ -584,6 +584,26 @@ Options:
 
     A synonym of `config_dirs`.
 
+- `required`
+
+    When true, `new()` croaks instead of returning `undef` if no configuration
+    is found.  The message names the configuration files it looked for and the
+    directories it searched, so a mistyped `config_dirs` entry or a file in the
+    wrong place is visible without adding debugging output:
+
+    ```perl
+    my $config = Config::Abstraction->new(
+        config_dirs => ['/etc/myapp'],
+        required    => 1,
+    );
+    # dies with: Config::Abstraction: no configuration found: searched for
+    #   base.yaml, base.yml, ... in /etc/myapp
+    ```
+
+    False by default: `new()` returns `undef` when nothing is found, as described
+    under ["COMMON PITFALLS"](#common-pitfalls).  With `lazy => 1` the croak is deferred to the
+    first accessor call, in the same way as schema validation.
+
 - `sep_char`
 
     The separator in keys.
@@ -710,7 +730,8 @@ Options:
         In lazy mode, `new()` always returns a blessed object.  If the configuration
         directories do not exist, the files are missing, or the prefix is wrong, you will
         not find out until the first accessor call - which may be deep inside your business
-        logic, far from where the object was created.
+        logic, far from where the object was created.  With `required => 1` that
+        first accessor call croaks, naming the files and directories that were searched.
 
         ```perl
         # Problem: the typo in config_dirs goes unnoticed until runtime
@@ -779,19 +800,23 @@ include_dirs        -- SCALAR | ARRAYREF -- extra directories includes may read
 include_max_depth   -- INTEGER  -- deepest include nesting (default 10)
 interpolate         -- BOOLEAN  -- expand ${...} references (default 0)
 interpolate_strict  -- BOOLEAN  -- croak on an unresolved reference (default 1)
+required            -- BOOLEAN  -- croak when no configuration is found (default 0)
 ```
 
 ##### Output
 
 ```
 Config::Abstraction object, or undef when no configuration was found and
-lazy is not set.
+lazy is not set.  When required is true, a croak is raised instead of
+returning undef (in lazy mode the croak comes from the first accessor).
 ```
 
 #### Messages
 
 ```
 croaks   encryption_key_file does not exist
+croaks   no configuration found: the files and directories searched
+         (when required is true)
 croaks   invalid environment name
 croaks   an include outside the permitted directories, a circular include,
          or includes nested more than include_max_depth deep
@@ -1481,6 +1506,8 @@ my $host = $cfg->get('database.host');   # safe
 
 Forgetting the check leads to a cryptic "Can't call method on undef" error later,
 with a stack trace that points to `get()` rather than to the missing config file.
+Pass `required => 1` to have `new()` croak instead, naming the files and
+directories it searched (see ["new"](#new)).
 
 ### 2. Merge\_Defaults() Requires a Named Argument, Not a Bare Hashref
 
