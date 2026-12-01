@@ -118,6 +118,7 @@ source always determines the final value - including when that value is `undef`.
 Priority   Source                         Set with
 --------   ------                         --------
    1 (lo)  data constructor argument      data => { key => 'default' }
+   1b       __DATA__ section              data_handle => \*DATA
    2        base.*  config files          config/base.yaml, base.json, ...
    3        base.{env}.* config files     config/base.prod.yaml, ...
    4        local.* config files          config/local.yaml, local.json, ...
@@ -537,7 +538,20 @@ Options:
 
     If true, returns a flat hash structure like `{database.user}` (default: `0`) instead of `{database}{user}`.
     \`
-    &#x3d;item \* `allow_includes`
+    &#x3d;item \* `data_handle`
+
+    An open filehandle, normally `\*DATA`, whose text is read as configuration, so a
+    program can carry its own defaults after `__DATA__`.  The format is detected from
+    the content, as for `config_file` (XML, JSON, YAML, TOML, INI and so on).  It is
+    merged above `data` and below every file, environment variable and argument.
+    Includes are not followed.  The handle is read once and the text kept, so
+    `reload()` and `lazy` work.  A handle that is not open croaks; text that is not
+    a configuration hash carps and is ignored.
+
+    As with `config_file`, text that none of the strict parsers recognise falls through
+    to `Config::Auto`, which accepts nearly any `key value` text, so the carp is rare.
+
+- `allow_includes`
 
     If true, a top-level `include` key in any configuration file (YAML, JSON,
     XML, INI, TOML or Apache-style) names further file(s) to read and merge in.
@@ -797,6 +811,7 @@ If just one argument is given, it is assumed to be the name of a file.
 A hash or hashref of the options above, or a single SCALAR (a file name).
 All are optional.
 
+data_handle         -- FILEHANDLE -- open handle (e.g. \*DATA) holding configuration text
 allow_includes      -- BOOLEAN  -- follow the include key (default 0)
 include_key         -- SCALAR   -- name of the include key (default 'include')
 include_dirs        -- SCALAR | ARRAYREF -- extra directories includes may read
@@ -818,6 +833,8 @@ returning undef (in lazy mode the croak comes from the first accessor).
 
 ```
 croaks   encryption_key_file does not exist
+croaks   data_handle is not an open filehandle
+carps    data_handle text that is not a configuration hash
 croaks   no configuration found: the files and directories searched
          (when required is true)
 croaks   invalid environment name
@@ -1906,7 +1923,7 @@ Notable changes by release.  Full details are in the `Changes` file.
 - **Data::Reuse fixation disabled**
 
     The `Data::Reuse::fixate()` call inside `get()` is currently a no-op because the
-    behaviour of `Crypt::Storable::dclone` differs between Linux and macOS in a way
+    behaviour of `Storable::dclone` differs between Linux and macOS in a way
     that cannot be resolved portably (RT#100461).  Hash values returned by `get()` are
     mutable references, not read-only copies.
 

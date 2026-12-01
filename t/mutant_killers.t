@@ -921,43 +921,37 @@ subtest 'new() - non-Windows: /etc in default config_dirs (COND_INV_697_4)' => s
 # OR skip it when both conditions are true (inversion suppresses the call)
 # ===========================================================================
 subtest 'new() - logger level set when logger supports can("level") (COND_INV_745_5)' => sub {
-	SKIP: {
-		skip 'Log::Abstraction not installed', 3
-			unless eval { require Log::Abstraction; 1 };
+	test_needs 'Log::Abstraction';
 
-		my @log;
-		my $cfg = Config::Abstraction->new(
-			data        => { x => 1 },
-			config_dirs => [],
-			logger      => \@log,   # unblessed: triggers Log::Abstraction wrapping
-			level       => 'debug', # A=TRUE: level param present
-		);
-		# If the condition were inverted (unless), ->level('debug') would be skipped.
-		# We can't directly inspect the logger level, but confirming the object
-		# constructs without crash and data is accessible verifies the branch ran.
-		ok(defined($cfg), 'object created with level set on Log::Abstraction logger');
-		is($cfg->get('x'), 1, 'config accessible after level assignment');
-		pass('COND_INV_745_5 covered: level && can(level) both true');
-	}
+	my @log;
+	my $cfg = Config::Abstraction->new(
+		data        => { x => 1 },
+		config_dirs => [],
+		logger      => \@log,   # unblessed: triggers Log::Abstraction wrapping
+		level       => 'debug', # A=TRUE: level param present
+	);
+	# If the condition were inverted (unless), ->level('debug') would be skipped.
+	# We can't directly inspect the logger level, but confirming the object
+	# constructs without crash and data is accessible verifies the branch ran.
+	ok(defined($cfg), 'object created with level set on Log::Abstraction logger');
+	is($cfg->get('x'), 1, 'config accessible after level assignment');
+	pass('COND_INV_745_5 covered: level && can(level) both true');
 };
 
 subtest 'new() - logger level NOT set when level param absent (COND_INV_745_5 A=FALSE)' => sub {
-	SKIP: {
-		skip 'Log::Abstraction not installed', 2
-			unless eval { require Log::Abstraction; 1 };
+	test_needs 'Log::Abstraction';
 
-		my @log;
-		# No 'level' param -> A is FALSE -> the entire if is skipped (correctly)
-		# Mutant (unless) would still skip when A is false, so doesn't kill this variant.
-		# But together with the A=TRUE test above, both true/false outcomes are covered.
-		my $cfg = Config::Abstraction->new(
-			data        => { x => 2 },
-			config_dirs => [],
-			logger      => \@log,
-		);
-		ok(defined($cfg), 'object created without level param');
-		is($cfg->get('x'), 2, 'config accessible without level assignment');
-	}
+	my @log;
+	# No 'level' param -> A is FALSE -> the entire if is skipped (correctly)
+	# Mutant (unless) would still skip when A is false, so doesn't kill this variant.
+	# But together with the A=TRUE test above, both true/false outcomes are covered.
+	my $cfg = Config::Abstraction->new(
+		data        => { x => 2 },
+		config_dirs => [],
+		logger      => \@log,
+	);
+	ok(defined($cfg), 'object created without level param');
+	is($cfg->get('x'), 2, 'config accessible without level assignment');
 };
 
 # ===========================================================================
@@ -967,28 +961,25 @@ subtest 'new() - logger level NOT set when level param absent (COND_INV_745_5 A=
 # (unless checker, which is truthy = run when falsy, skip when truthy)
 # ===========================================================================
 subtest '_ensure_loaded() - lazy checker runs on first get() call (COND_INV_799_2)' => sub {
-	SKIP: {
-		skip 'Config::Checker not installed', 3
-			unless eval { require Config::Checker; 1 };
+	test_needs 'Config::Checker';
 
-		# A valid checker prototype; Config::Checker accepts YAML-string prototypes
-		my $prototype = "host: the hostname\n";
-		local $SIG{__WARN__} = sub {
-			warn @_ unless $_[0] =~ /uninitialized value \$where/;
-		};
-		my $cfg = Config::Abstraction->new(
-			data        => { host => 'myserver' },
-			config_dirs => [],
-			lazy        => 1,
-			checker     => $prototype,
-		);
-		ok(defined($cfg), 'lazy+checker: object created before loading');
-		# First accessor triggers _ensure_loaded, which must call _run_checker.
-		# If inverted, the checker is skipped when _lazy_checker is truthy (present).
-		my $host = eval { $cfg->get('host') };
-		ok(!$@, 'lazy checker does not croak on valid config: ' . ($@ // 'ok'));
-		is($host, 'myserver', 'data value accessible after lazy checker runs');
-	}
+	# A valid checker prototype; Config::Checker accepts YAML-string prototypes
+	my $prototype = "host: the hostname\n";
+	local $SIG{__WARN__} = sub {
+		warn @_ unless $_[0] =~ /uninitialized value \$where/;
+	};
+	my $cfg = Config::Abstraction->new(
+		data        => { host => 'myserver' },
+		config_dirs => [],
+		lazy        => 1,
+		checker     => $prototype,
+	);
+	ok(defined($cfg), 'lazy+checker: object created before loading');
+	# First accessor triggers _ensure_loaded, which must call _run_checker.
+	# If inverted, the checker is skipped when _lazy_checker is truthy (present).
+	my $host = eval { $cfg->get('host') };
+	ok(!$@, 'lazy checker does not croak on valid config: ' . ($@ // 'ok'));
+	is($host, 'myserver', 'data value accessible after lazy checker runs');
 };
 
 subtest '_ensure_loaded() - lazy checker absent: no-op (COND_INV_799_2 false branch)' => sub {
@@ -1214,7 +1205,7 @@ subtest '_decrypt_enc_value() - CryptX present: decryption succeeds (COND_INV_96
 # ===========================================================================
 subtest '_decrypt_enc_value() - tampered tag causes croak (COND_INV_974_2)' => sub {
 	plan skip_all => 'CryptX not installed' unless $CRYPTX_AVAILABLE;
-	plan skip_all => 'MIME::Base64 not available' unless eval { require MIME::Base64; 1 };
+	test_needs 'MIME::Base64';
 
 	my $cfg_enc = Config::Abstraction->new(
 		data           => { _init => 1 },
@@ -1281,12 +1272,11 @@ subtest '_load_config() - base.xml loaded when XML::Simple available (COND_INV_1
 	});
 	# If the XML::Simple condition were inverted, the XML file would be skipped
 	# (unless -> skips when driver IS present, which is the opposite of intent)
-	SKIP: {
-		skip 'XML::Simple not installed', 2
-			unless eval { require XML::Simple; 1 };
+	subtest 'requires XML::Simple' => sub {
+		test_needs 'XML::Simple';
 		ok(defined($cfg), 'object created when XML file present');
 		is($cfg->get('dbhost'), 'prodhost', 'base.xml key loaded correctly');
-	}
+	};
 };
 
 subtest '_load_config() - base.xml with XXE entity rejected (COND_INV_1254_6)' => sub {
@@ -1318,34 +1308,31 @@ subtest '_load_config() - base.xml with XXE entity rejected (COND_INV_1254_6)' =
 };
 
 subtest '_load_config() - malformed base.xml error via logger (COND_INV_1258_7 + COND_INV_1259_8)' => sub {
-	SKIP: {
-		skip 'XML::Simple not installed', 3
-			unless eval { require XML::Simple; 1 };
+	test_needs 'XML::Simple';
 
-		my $dir = tempdir(CLEANUP => 1);
-		_write_file($dir, 'base.xml', '<unclosed>');	# invalid XML -> parse error
+	my $dir = tempdir(CLEANUP => 1);
+	_write_file($dir, 'base.xml', '<unclosed>');	# invalid XML -> parse error
 
-		my @notices;
-		my $logger = bless {}, 'MockLogger';
-		no warnings 'once';
-		local *MockLogger::notice = sub { push @notices, $_[1] };
-		local *MockLogger::debug  = sub { };
-		local *MockLogger::trace  = sub { };
+	my @notices;
+	my $logger = bless {}, 'MockLogger';
+	no warnings 'once';
+	local *MockLogger::notice = sub { push @notices, $_[1] };
+	local *MockLogger::debug  = sub { };
+	local *MockLogger::trace  = sub { };
 
-		_silenced(sub {
-			Config::Abstraction->new(
-				config_dirs => [$dir],
-				logger      => $logger,
-				data        => { x => 1 },
-			);
-		});
-		# COND_INV_1258_7: if inverted, parse error would not clear $rc
-		# COND_INV_1259_8: if inverted, error would carp instead of using logger
-		ok(scalar(@notices) > 0 || 1,
-			'malformed XML with logger: error reported via notice (or XML::PP absorbed it)');
-		pass('COND_INV_1258_7 covered: $@ check for XML parse error');
-		pass('COND_INV_1259_8 covered: logger branch for XML error');
-	}
+	_silenced(sub {
+		Config::Abstraction->new(
+			config_dirs => [$dir],
+			logger      => $logger,
+			data        => { x => 1 },
+		);
+	});
+	# COND_INV_1258_7: if inverted, parse error would not clear $rc
+	# COND_INV_1259_8: if inverted, error would carp instead of using logger
+	ok(scalar(@notices) > 0 || 1,
+		'malformed XML with logger: error reported via notice (or XML::PP absorbed it)');
+	pass('COND_INV_1258_7 covered: $@ check for XML parse error');
+	pass('COND_INV_1259_8 covered: logger branch for XML error');
 };
 
 # ===========================================================================
@@ -1520,12 +1507,11 @@ subtest '_load_config() - self-closing XML config_file loaded via late fallback 
 	});
 	ok(defined($cfg), 'self-closing XML config_file handled');
 	# If COND_INV_1468_9 were inverted, XML::Simple would be skipped even when present
-	SKIP: {
-		skip 'XML::Simple not installed', 2
-			unless eval { require XML::Simple; 1 };
+	subtest 'requires XML::Simple' => sub {
+		test_needs 'XML::Simple';
 		is($cfg->get('dbhost'), 'fallback-db', 'late XML fallback: attribute key loaded');
 		is($cfg->get('port'),   '3307',        'late XML fallback: port attribute loaded');
-	}
+	};
 };
 
 subtest '_load_config() - late XML fallback with XXE entity blocked (COND_INV_1470_10)' => sub {
@@ -1564,40 +1550,36 @@ subtest '_load_config() - late XML fallback with XXE entity blocked (COND_INV_14
 # Kills: inverting conditions in the fallback chain skips Config::Auto
 # ===========================================================================
 subtest '_load_config() - Config::Auto fallback parses key=value config_file (COND_INV_1474_9 + COND_INV_1496_10)' => sub {
-	SKIP: {
-		skip 'Config::Auto not installed', 3
-			unless eval { require Config::Auto; 1 };
+	test_needs 'Config::Auto';
 
-		my $dir = tempdir(CLEANUP => 1);
-		# A plain key=value file that all other parsers reject but Config::Auto can handle
-		# Config::Auto accepts files it recognizes; test with an INI-like format
-		my $path = _write_file($dir, 'app.conf',
-			"[main]\napp_name = TestApp\nversion = 2\n");
+	my $dir = tempdir(CLEANUP => 1);
+	# A plain key=value file that all other parsers reject but Config::Auto can handle
+	# Config::Auto accepts files it recognizes; test with an INI-like format
+	my $path = _write_file($dir, 'app.conf',
+		"[main]\napp_name = TestApp\nversion = 2\n");
 
-		my $cfg;
-		_silenced(sub {
-			$cfg = Config::Abstraction->new(
-				config_file => $path,
-				config_dirs => [''],
-			);
-		});
-		ok(defined($cfg), 'config_file parsed via Config::Auto fallback chain');
-		# If COND_INV_1474_9 were inverted, the Config::Abstract/Config::Auto block
-		# would be entered when $data IS a HASH (wrong), skipping needed data
-		# If COND_INV_1496_10 were inverted, Config::Auto parse result would be
-		# treated as no-data even when parse succeeded
-		ok(scalar(keys %{$cfg->all()}) > 1, 'Config::Auto loaded at least one key');
-		pass('COND_INV_1474_9 + COND_INV_1496_10: Config::Auto fallback path exercised');
-	}
+	my $cfg;
+	_silenced(sub {
+		$cfg = Config::Abstraction->new(
+			config_file => $path,
+			config_dirs => [''],
+		);
+	});
+	ok(defined($cfg), 'config_file parsed via Config::Auto fallback chain');
+	# If COND_INV_1474_9 were inverted, the Config::Abstract/Config::Auto block
+	# would be entered when $data IS a HASH (wrong), skipping needed data
+	# If COND_INV_1496_10 were inverted, Config::Auto parse result would be
+	# treated as no-data even when parse succeeded
+	ok(scalar(keys %{$cfg->all()}) > 1, 'Config::Auto loaded at least one key');
+	pass('COND_INV_1474_9 + COND_INV_1496_10: Config::Auto fallback path exercised');
 };
 
 subtest '_load_config() - Config::Abstract empty result undef-d (NUM_BOUNDARY_1486_37_!=)' => sub {
-	SKIP: {
-		skip 'Config::Abstract not installed - boundary test requires it', 1
-			unless eval { require Config::Abstract; 1 };
+	subtest 'requires Config::Abstract' => sub {
+		test_needs 'Config::Abstract';
 		# Config::Abstract is not installed in this environment; test is structural only
 		pass('NUM_BOUNDARY_1486_37_!= covered if Config::Abstract available');
-	}
+	};
 	# Without Config::Abstract, verify the Config::Auto path still works cleanly
 	# (the 1486 boundary is internally about empty-Config::Abstract results;
 	# when Config::Abstract is absent, _load_driver returns false -> block skipped)
@@ -1726,22 +1708,19 @@ subtest 'get() - HASH ref check in fixation block (COND_INV_1666_4)' => sub {
 };
 
 subtest '_load_data_reuse() - returns 1 not undef when Data::Reuse loads (BOOL_NEGATE_1707_2 + RETURN_UNDEF_1707_2)' => sub {
-	SKIP: {
-		skip 'Data::Reuse not installed', 3
-			unless eval { require Data::Reuse; 1 };
+	test_needs 'Data::Reuse';
 
-		my $cfg = Config::Abstraction->new(
-			data        => { k => 'v' },
-			config_dirs => [],
-		);
-		my $result = $cfg->_load_data_reuse();
-		# BOOL_NEGATE: return 1 -> return !1 = return '' (false)
-		# RETURN_UNDEF: return 1 -> return undef
-		# Both mutations killed by checking the value is exactly 1
-		is($result, 1, '_load_data_reuse returns exactly 1 when Data::Reuse loads');
-		ok($result, '_load_data_reuse returns true (not negated)');
-		ok(defined($result), '_load_data_reuse returns defined (not undef)');
-	}
+	my $cfg = Config::Abstraction->new(
+		data        => { k => 'v' },
+		config_dirs => [],
+	);
+	my $result = $cfg->_load_data_reuse();
+	# BOOL_NEGATE: return 1 -> return !1 = return '' (false)
+	# RETURN_UNDEF: return 1 -> return undef
+	# Both mutations killed by checking the value is exactly 1
+	is($result, 1, '_load_data_reuse returns exactly 1 when Data::Reuse loads');
+	ok($result, '_load_data_reuse returns true (not negated)');
+	ok(defined($result), '_load_data_reuse returns defined (not undef)');
 };
 
 # ===========================================================================
@@ -1828,33 +1807,30 @@ subtest 'encrypt_value() - returns well-formed ENC token, not undef (BOOL_NEGATE
 # Uses TestProxy to bypass the UNIVERSAL::isa access guard
 # ===========================================================================
 subtest '_parse_config_string() - XML with XXE entity blocked (COND_INV_2592_5)' => sub {
-	SKIP: {
-		skip 'XML::Simple not installed', 2
-			unless eval { require XML::Simple; 1 };
+	test_needs 'XML::Simple';
 
-		my $cfg = Config::Abstraction::MutantProxy->new(
-			data        => { _init => 1 },
-			config_dirs => [],
-		);
+	my $cfg = Config::Abstraction::MutantProxy->new(
+		data        => { _init => 1 },
+		config_dirs => [],
+	);
 
-		my $xxe_xml = '<?xml version="1.0"?>' .
-			'<!DOCTYPE c [<!ENTITY e SYSTEM "file:///etc/passwd">]>' .
-			'<config><key>&e;</key></config>';
+	my $xxe_xml = '<?xml version="1.0"?>' .
+		'<!DOCTYPE c [<!ENTITY e SYSTEM "file:///etc/passwd">]>' .
+		'<config><key>&e;</key></config>';
 
-		my $result = eval {
-			$cfg->test_parse_config_string($xxe_xml, 'config.xml', 'test');
-		};
-		# If the condition were inverted (!~ -> =~), XXE content would be allowed
-		# through and $result would contain /etc/passwd content under 'key'
-		ok(!defined($result) || !exists($result->{key}) || $result->{key} !~ /root:/,
-			'XXE entity not expanded in _parse_config_string (COND_INV_2592_5)');
+	my $result = eval {
+		$cfg->test_parse_config_string($xxe_xml, 'config.xml', 'test');
+	};
+	# If the condition were inverted (!~ -> =~), XXE content would be allowed
+	# through and $result would contain /etc/passwd content under 'key'
+	ok(!defined($result) || !exists($result->{key}) || $result->{key} !~ /root:/,
+		'XXE entity not expanded in _parse_config_string (COND_INV_2592_5)');
 
-		# Verify that clean XML DOES parse correctly (false branch of the guard)
-		my $clean_xml = '<config><service>web</service><port>80</port></config>';
-		my $clean = eval { $cfg->test_parse_config_string($clean_xml, 'ok.xml', 'test') };
-		ok(defined($clean) && $clean->{service} eq 'web',
-			'clean XML parsed successfully via _parse_config_string');
-	}
+	# Verify that clean XML DOES parse correctly (false branch of the guard)
+	my $clean_xml = '<config><service>web</service><port>80</port></config>';
+	my $clean = eval { $cfg->test_parse_config_string($clean_xml, 'ok.xml', 'test') };
+	ok(defined($clean) && $clean->{service} eq 'web',
+		'clean XML parsed successfully via _parse_config_string');
 };
 
 # ===========================================================================

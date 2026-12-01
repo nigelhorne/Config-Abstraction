@@ -10,6 +10,7 @@ use warnings;
 use autodie qw(:all);
 
 use Test::Most;
+use Test::Needs;
 use Test::Mockingbird;
 use Test::Returns;
 use Readonly;
@@ -509,9 +510,8 @@ subtest 'new() - logger option accepted' => sub {
 
 	# Also test the arrayref form when Log::Abstraction is present, but guard with
 	# a SKIP so the ledger delete (below) is always reached.
-	SKIP: {
-		skip 'Log::Abstraction not installed', 1
-			unless eval { require Log::Abstraction; 1 };
+	subtest 'requires Log::Abstraction' => sub {
+		test_needs 'Log::Abstraction';
 		my @captured;
 		my $cfg2 = Config::Abstraction->new(
 			data        => _fresh_data(),
@@ -519,7 +519,7 @@ subtest 'new() - logger option accepted' => sub {
 			logger      => \@captured,
 		);
 		ok(defined($cfg2), 'object created with arrayref logger (Log::Abstraction present)');
-	}
+	};
 
 	delete $ledger{'new: logger option accepted'};
 };
@@ -898,8 +898,8 @@ subtest 'reload() - re-runs schema validation and keeps the old config when it f
 };
 
 subtest 'reload() - re-runs the checker and keeps the old config when it fails' => sub {
-	SKIP: {
-		skip 'Config::Checker not installed', 4 unless eval { require Config::Checker; 1 };
+	subtest 'requires Config::Checker' => sub {
+		test_needs 'Config::Checker';
 
 		local $SIG{__WARN__} = sub {
 			warn @_ unless $_[0] =~ /uninitialized value \$where/;
@@ -921,7 +921,7 @@ subtest 'reload() - re-runs the checker and keeps the old config when it fails' 
 			'checker: reload croaks when the new configuration fails validation';
 		is($cfg->get('host'), 'localhost', 'checker: previous configuration kept');
 		ok(!$cfg->exists('port'), 'checker: the rejected key is not visible');
-	}
+	};
 	delete $ledger{'reload: re-runs checker validation'};
 	delete $ledger{'reload: keeps old config when checker fails'};
 };
@@ -1846,9 +1846,8 @@ subtest 'encrypt_value() - croaks when no encryption key is configured' => sub {
 	delete $ledger{'encrypt_value: croaks with no encryption key configured'};
 };
 
-SKIP: {
-	skip 'CryptX (Crypt::AuthEnc::GCM) not installed', 1
-		unless eval { require Crypt::AuthEnc::GCM; 1 };
+subtest 'requires Crypt::AuthEnc::GCM' => sub {
+	test_needs 'Crypt::AuthEnc::GCM';
 
 	subtest 'encrypt_value() - returns a well-formed ENC[AES256GCM,...] token' => sub {
 		# POD: "return ENC[AES256GCM,<base64url(nonce+ciphertext+tag)>]"
@@ -1865,7 +1864,7 @@ SKIP: {
 		my $token2 = $cfg->encrypt_value('plaintext_secret');
 		isnt($token, $token2, 'consecutive calls produce distinct tokens (fresh nonce)');
 	};
-}
+};
 # Ledger delete is outside the SKIP block: the entry is removed whether or not
 # CryptX is installed, so the ledger assertion never fails on machines without it.
 delete $ledger{'encrypt_value: returns ENC[AES256GCM,...] token'};

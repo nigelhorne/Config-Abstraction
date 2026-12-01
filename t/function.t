@@ -8,6 +8,7 @@ use warnings;
 use autodie qw(:all);
 
 use Test::Most;
+use Test::Needs;
 use Test::Mockingbird 0.12;
 use Readonly;
 use Scalar::Util qw(blessed reftype);
@@ -1405,8 +1406,7 @@ subtest '_run_checker() - emits carp and returns cleanly when Config::Checker ab
 };
 
 subtest '_run_checker() - passes for valid config when Config::Checker is installed' => sub {
-	plan skip_all => 'Config::Checker not installed'
-		unless eval { require Config::Checker; 1 };
+	test_needs 'Config::Checker';
 
 	# Suppress the spurious "uninitialized value $where" warning emitted by
 	# Config::Checker.pm line 234; it is a bug in the installed module, not ours.

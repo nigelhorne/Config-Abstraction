@@ -1299,8 +1299,8 @@ subtest '_load_config() - XML parse failure logged via logger->notice' => sub {
 	# Without XML::Simple, _load_driver logs a warn (module unavailable) rather
 	# than a notice (parse failure), so the notice assertion only holds when
 	# XML::Simple is installed.
-	SKIP: {
-		skip 'XML::Simple not installed', 2 unless eval { require XML::Simple; 1 };
+	subtest 'requires XML::Simple' => sub {
+		test_needs 'XML::Simple';
 
 		my $dir = tempdir(CLEANUP => 1);
 		# Valid-looking XML header but unclosed tag so XML::Simple throws
@@ -1320,7 +1320,7 @@ subtest '_load_config() - XML parse failure logged via logger->notice' => sub {
 		my @notices = grep { $_->[0] eq 'notice' } @{$log_ref};
 		ok(scalar(@notices) > 0, 'logger->notice called for XML parse failure')
 			or diag('all log entries: ' . join('; ', map { "$_->[0]: $_->[1]" } @{$log_ref}));
-	}
+	};
 };
 
 # Line 549 FALSE: XML::PP parses base.xml but collapsed data has no 'config' key.
@@ -1549,6 +1549,8 @@ subtest '_load_config() - empty config_file without logger: no-config elif skipp
 # exercises `elsif((!$@) && $logger)` at line 744 ->
 # $logger->debug('No configuration file loaded').
 subtest '_load_config() - empty config_file with logger emits no-config debug' => sub {
+	# An empty file only reaches the "no configuration" message through Config::Auto
+	test_needs 'Config::Auto';
 	my $dir = tempdir(CLEANUP => 1);
 	# Completely empty file: all parsers return undef without throwing
 	_write_file($dir, 'empty.cfg', '');
@@ -1647,8 +1649,8 @@ subtest '_load_config() - self-closing XML hits XMLin block (lines 700/719 FALSE
 	# Without XML::Simple, YAML returns the XML markup as a plain scalar string.
 	# If data=> is also present, line 740 tries merge(string, \%merged) which dies.
 	# This path only makes sense when XMLin is available to parse the file.
-	SKIP: {
-		skip 'XML::Simple not installed', 2 unless eval { require XML::Simple; 1 };
+	subtest 'requires XML::Simple' => sub {
+		test_needs 'XML::Simple';
 
 		my $dir = tempdir(CLEANUP => 1);
 		# Self-closing XML: no <?xml header, no </tag>, bypasses line-615 XML check
@@ -1663,7 +1665,7 @@ subtest '_load_config() - self-closing XML hits XMLin block (lines 700/719 FALSE
 		# XMLin returns hash with attributes as keys; fallback data also present
 		is($cfg->get('fallback'), 'yes', 'fallback data accessible');
 		diag('config keys: ' . join(', ', keys %{$cfg->all()})) if $ENV{TEST_VERBOSE};
-	}
+	};
 };
 
 # ===========================================================================
@@ -2652,9 +2654,8 @@ subtest 'new() - logger cannot level: line 410 condition B=FALSE covered' => sub
 	# logger arg triggers the Log::Abstraction->new() block, after which ->can('level')
 	# is checked.  When Log::Abstraction is absent the constructor carps and returns
 	# early, never reaching line 410.
-	SKIP: {
-		skip 'Log::Abstraction not installed', 3
-			unless eval { require Log::Abstraction; 1 };
+	subtest 'requires Log::Abstraction' => sub {
+		test_needs 'Log::Abstraction';
 
 		no warnings 'redefine', 'once';
 		local *Log::Abstraction::can = sub { 0 };
@@ -2668,7 +2669,7 @@ subtest 'new() - logger cannot level: line 410 condition B=FALSE covered' => sub
 		ok(defined($cfg), 'object created when logger cannot level (410 B=FALSE)');
 		is($cfg->get('key'), 'val', 'config data intact when level-set skipped');
 		pass('line 410 condition B=FALSE covered: logger->can("level") returned 0');
-	}
+	};
 };
 
 done_testing();

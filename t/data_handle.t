@@ -9,6 +9,7 @@ use warnings;
 use File::Spec;
 use File::Temp qw(tempdir);
 use Test::Most;
+use Test::Needs;
 
 BEGIN { use_ok('Config::Abstraction') }
 
@@ -166,6 +167,10 @@ subtest 'malformed XML config_file is skipped, not fatal' => sub {
 };
 
 subtest 'external entity is refused in a config_file' => sub {
+	# Only the XML::Simple path checks for entity declarations; XML::PP does not
+	# expand entities, so without XML::Simple there is nothing to refuse.
+	test_needs 'XML::Simple';
+
 	my $dir = tempdir(CLEANUP => 1);
 	my $file = File::Spec->catfile($dir, 'xxe.xml');
 	open(my $out, '>', $file) or die $!;

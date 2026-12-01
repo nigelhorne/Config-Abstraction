@@ -611,7 +611,7 @@ the content, as for C<config_file> (XML, JSON, YAML, TOML, INI and so on).  It i
 merged above C<data> and below every file, environment variable and argument.
 Includes are not followed.  The handle is read once and the text kept, so
 C<reload()> and C<lazy> work.  A handle that is not open croaks; text that is not
-a configuration hash carps and is ignored. 
+a configuration hash carps and is ignored.
 
 As with C<config_file>, text that none of the strict parsers recognise falls through
 to C<Config::Auto>, which accepts nearly any C<key value> text, so the carp is rare.
@@ -3294,12 +3294,8 @@ sub _parse_file
 		}
 	} elsif($path =~ /\.ini$/i) {
 		$self->_load_driver('Config::IniFiles') or return undef;
-		if(my $ini = Config::IniFiles->new(-file => $path)) {
-			$data = { map {
-				my $section = $_;
-				$section => { map { $_ => $ini->val($section, $_) } $ini->Parameters($section) }
-			} $ini->Sections() };
-		} else {
+		$data = $self->_parse_ini($path);
+		if(!$data) {
 			my @errors = do { no warnings "once"; @Config::IniFiles::errors };
 			return $fail->('INI', join(q{; }, @errors));
 		}
@@ -3874,17 +3870,10 @@ sub _parse_config_string
 			}
 
 		} elsif($filename =~ /\.ini$/i) {
-			$self->_load_driver('Config::IniFiles');
-			require File::Temp;
 			my $tmp = File::Temp->new(SUFFIX => '.ini', UNLINK => 1);
 			print {$tmp} $raw;
 			$tmp->flush();
-			if(my $ini = Config::IniFiles->new(-file => $tmp->filename())) {
-				$data = { map {
-					my $section = $_;
-					$section => { map { $_ => $ini->val($section, $_) } $ini->Parameters($section) }
-				} $ini->Sections() };
-			}
+			$data = $self->_parse_ini($tmp->filename());
 		}
 	};
 
