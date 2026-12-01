@@ -2106,7 +2106,7 @@ subtest 'conflict: local.yaml overrides base.yaml for the same key (within file 
 };
 
 subtest 'conflict: same key from two formats in file tier - YAML wins over INI' => sub {
-	# The load order is base.yaml, base.yml, base.json, base.xml, base.ini, …
+	# The load order is base.yaml, base.yml, base.json, base.xml, base.ini, ...
 	# base.ini is loaded after base.yaml so it has higher file-tier precedence.
 	my $dir = tempdir(CLEANUP => 1);
 	_write_file($dir, 'base.yaml', "[database]\nhost = yaml_host\n");
@@ -2359,7 +2359,7 @@ subtest 'Test::Most: cmp_deeply - multiple sources ordered correctly' => sub {
 
 subtest 'undef propagation: file value overrides data undef' => sub {
 	# data sets key to undef; file (higher precedence) sets key to a string.
-	# Expected: file wins — get() returns the file value, not undef.
+	# Expected: file wins - get() returns the file value, not undef.
 	my $dir = tempdir(CLEANUP => 1);
 	_write_file($dir, 'base.yaml', "host: file_host\n");
 
@@ -2455,7 +2455,7 @@ subtest 'undef propagation: prefer_data() retrieves data undef even after file o
 # later source explicitly sets the parent key to null.
 # ---------------------------------------------------------------------------
 
-subtest 'nested merge: file adds key — both data and file keys survive' => sub {
+subtest 'nested merge: file adds key - both data and file keys survive' => sub {
 	# data provides db.user; file provides db.host.
 	# Hash::Merge should combine them: both keys coexist under db.
 	my $dir = tempdir(CLEANUP => 1);
@@ -2505,7 +2505,7 @@ subtest 'nested merge: file null replaces entire nested hash (all subkeys gone)'
 		'nested subkey db.user is gone when parent is nulled by file');
 };
 
-subtest 'nested merge: env var adds key to file-provided nested hash — both coexist' => sub {
+subtest 'nested merge: env var adds key to file-provided nested hash - both coexist' => sub {
 	# file provides db.user; env sets db.pass via APP_DB__PASS.
 	# Both keys should coexist under db after the env merge.
 	my $dir = tempdir(CLEANUP => 1);
@@ -3801,7 +3801,7 @@ subtest 'no_fixate: option accepted without crashing (Data::Reuse is optional)' 
 };
 
 # ===========================================================================
-# SECURITY: YAML tag injection — YAML::XS must not execute arbitrary code
+# SECURITY: YAML tag injection - YAML::XS must not execute arbitrary code
 # (YAML::XS disables !!perl/code and !!perl/glob by default since 0.82)
 # ===========================================================================
 
@@ -3957,7 +3957,7 @@ subtest 'encryption: ENC[] token in env var value is decrypted transparently' =>
 };
 
 subtest 'encryption: key as 64-char hex string with non-hex char is rejected' => sub {
-	# 64 chars but with 'g' (not a hex digit) — not a valid 32-byte hex key.
+	# 64 chars but with 'g' (not a hex digit) - not a valid 32-byte hex key.
 	dies_ok {
 		Config::Abstraction->new(
 			data           => { x => 1 },

@@ -947,7 +947,7 @@ subtest 'new() - logger level NOT set when level param absent (COND_INV_745_5 A=
 			unless eval { require Log::Abstraction; 1 };
 
 		my @log;
-		# No 'level' param → A is FALSE → the entire if is skipped (correctly)
+		# No 'level' param -> A is FALSE -> the entire if is skipped (correctly)
 		# Mutant (unless) would still skip when A is false, so doesn't kill this variant.
 		# But together with the A=TRUE test above, both true/false outcomes are covered.
 		my $cfg = Config::Abstraction->new(
@@ -993,7 +993,7 @@ subtest '_ensure_loaded() - lazy checker runs on first get() call (COND_INV_799_
 
 subtest '_ensure_loaded() - lazy checker absent: no-op (COND_INV_799_2 false branch)' => sub {
 	# No checker provided: _lazy_checker is undef/absent.
-	# The if condition evaluates to false → skips checker (correct).
+	# The if condition evaluates to false -> skips checker (correct).
 	# Mutant (unless) would run the block when undef, likely croak.
 	my $cfg = Config::Abstraction->new(
 		data        => { k => 'v' },
@@ -1280,7 +1280,7 @@ subtest '_load_config() - base.xml loaded when XML::Simple available (COND_INV_1
 		$cfg = Config::Abstraction->new(config_dirs => [$dir]);
 	});
 	# If the XML::Simple condition were inverted, the XML file would be skipped
-	# (unless → skips when driver IS present, which is the opposite of intent)
+	# (unless -> skips when driver IS present, which is the opposite of intent)
 	SKIP: {
 		skip 'XML::Simple not installed', 2
 			unless eval { require XML::Simple; 1 };
@@ -1323,7 +1323,7 @@ subtest '_load_config() - malformed base.xml error via logger (COND_INV_1258_7 +
 			unless eval { require XML::Simple; 1 };
 
 		my $dir = tempdir(CLEANUP => 1);
-		_write_file($dir, 'base.xml', '<unclosed>');	# invalid XML → parse error
+		_write_file($dir, 'base.xml', '<unclosed>');	# invalid XML -> parse error
 
 		my @notices;
 		my $logger = bless {}, 'MockLogger';
@@ -1367,8 +1367,8 @@ subtest '_load_config() - script_name excluded from curdir loading (NUM_BOUNDARY
 	_write_file($dir, $script_basename, "injected: bad_value\n");
 
 	# Pass config_dirs => [$dir] with a non-empty dir (not curdir equivalent)
-	# The $effective_dir here is non-empty and not curdir → `next` is NOT taken
-	# → the file IS loaded (non-curdir case)
+	# The $effective_dir here is non-empty and not curdir -> `next` is NOT taken
+	# -> the file IS loaded (non-curdir case)
 	my $cfg = Config::Abstraction->new(
 		data        => { sentinel => 'safe' },
 		config_dirs => [$dir],
@@ -1378,13 +1378,13 @@ subtest '_load_config() - script_name excluded from curdir loading (NUM_BOUNDARY
 	diag("injected val: " . ($cfg->get('injected') // 'undef')) if $ENV{TEST_VERBOSE};
 
 	# Now test with empty effective_dir: the script_name must be EXCLUDED
-	# by the `next` guard (length == 0 → skip it)
+	# by the `next` guard (length == 0 -> skip it)
 	my $cfg2 = Config::Abstraction->new(
 		data        => { sentinel => 'safe' },
-		config_dirs => [''],	# empty string → empty effective_dir
+		config_dirs => [''],	# empty string -> empty effective_dir
 	);
 	# With empty effective_dir, the guard fires: script_name is excluded.
-	# If == were changed to !=, the guard would NOT fire → script_name would be loaded
+	# If == were changed to !=, the guard would NOT fire -> script_name would be loaded
 	ok(defined($cfg2), 'object created with empty effective_dir');
 	is($cfg2->get('sentinel'), 'safe',
 		'sentinel from data present (not overridden by excluded script_name file)');
@@ -1392,7 +1392,7 @@ subtest '_load_config() - script_name excluded from curdir loading (NUM_BOUNDARY
 	# Also verify with File::Spec->curdir() equivalent
 	my $cfg3 = Config::Abstraction->new(
 		data        => { sentinel2 => 'safe2' },
-		config_dirs => [File::Spec->curdir()],	# '.' → curdir
+		config_dirs => [File::Spec->curdir()],	# '.' -> curdir
 	);
 	ok(defined($cfg3), 'object created with curdir config_dirs');
 	is($cfg3->get('sentinel2'), 'safe2', 'sentinel2 present with curdir effective_dir');
@@ -1449,7 +1449,7 @@ subtest '_load_config() - config_file valid JSON sets type to JSON (COND_INV_139
 	ok(defined($cfg), 'config with JSON config_file creates object');
 	# If COND_INV_1394_7 were inverted, valid JSON would be treated as non-JSON
 	is($cfg->get('app_mode'), 'production', 'JSON string value loaded correctly');
-	# If COND_INV_1402_7 were inverted, $data check fails → type not set, data maybe lost
+	# If COND_INV_1402_7 were inverted, $data check fails -> type not set, data maybe lost
 	is($cfg->get('workers'),  4,            'JSON integer value loaded correctly');
 };
 
@@ -1493,7 +1493,7 @@ subtest '_load_config() - config_file INI sets type correctly (COND_INV_1462_9)'
 	});
 	ok(defined($cfg), 'config_file INI creates object');
 	# If COND_INV_1462_9 were inverted, $data would be set to type 'INI'
-	# even when parse returned nothing — here we verify data IS present
+	# even when parse returned nothing - here we verify data IS present
 	is($cfg->get('database.host'), 'dbserver', 'INI section.key loaded');
 	is($cfg->get('database.port'), '5432',     'INI integer value loaded');
 };
@@ -1530,7 +1530,7 @@ subtest '_load_config() - self-closing XML config_file loaded via late fallback 
 
 subtest '_load_config() - late XML fallback with XXE entity blocked (COND_INV_1470_10)' => sub {
 	my $dir = tempdir(CLEANUP => 1);
-	# Self-closing XML with XXE — no <?xml header, so goes through late path
+	# Self-closing XML with XXE - no <?xml header, so goes through late path
 	my $path = _write_file($dir, 'xxe_noheader',
 		'<!DOCTYPE d [<!ENTITY s SYSTEM "file:///etc/passwd">]><c k="&s;"/>');
 
@@ -1548,7 +1548,7 @@ subtest '_load_config() - late XML fallback with XXE entity blocked (COND_INV_14
 	if(defined $cfg) {
 		my $val = $cfg->get('k');
 		# If COND_INV_1470_10 were inverted (!~ becomes =~), the guard would
-		# BLOCK clean XML and ALLOW XXE content — exact opposite of intent
+		# BLOCK clean XML and ALLOW XXE content - exact opposite of intent
 		ok(!defined($val) || $val !~ /root:/,
 			'XXE entity not expanded in late XML fallback (COND_INV_1470_10)');
 	} else {
@@ -1560,7 +1560,7 @@ subtest '_load_config() - late XML fallback with XXE entity blocked (COND_INV_14
 # COND_INV_1474_9, COND_INV_1475_10, COND_INV_1482_11
 # NUM_BOUNDARY_1486_37_!=, COND_INV_1496_10
 # _load_config() - Config::Abstract and Config::Auto fallback chain
-# Config::Abstract is NOT installed on this system → Config::Auto is tried
+# Config::Abstract is NOT installed on this system -> Config::Auto is tried
 # Kills: inverting conditions in the fallback chain skips Config::Auto
 # ===========================================================================
 subtest '_load_config() - Config::Auto fallback parses key=value config_file (COND_INV_1474_9 + COND_INV_1496_10)' => sub {
@@ -1593,14 +1593,14 @@ subtest '_load_config() - Config::Auto fallback parses key=value config_file (CO
 
 subtest '_load_config() - Config::Abstract empty result undef-d (NUM_BOUNDARY_1486_37_!=)' => sub {
 	SKIP: {
-		skip 'Config::Abstract not installed — boundary test requires it', 1
+		skip 'Config::Abstract not installed - boundary test requires it', 1
 			unless eval { require Config::Abstract; 1 };
 		# Config::Abstract is not installed in this environment; test is structural only
 		pass('NUM_BOUNDARY_1486_37_!= covered if Config::Abstract available');
 	}
 	# Without Config::Abstract, verify the Config::Auto path still works cleanly
 	# (the 1486 boundary is internally about empty-Config::Abstract results;
-	# when Config::Abstract is absent, _load_driver returns false → block skipped)
+	# when Config::Abstract is absent, _load_driver returns false -> block skipped)
 	my $dir = tempdir(CLEANUP => 1);
 	my $path = _write_file($dir, 'plain.cfg', "env: dev\n");
 	my $cfg;
@@ -1707,7 +1707,7 @@ subtest 'get() - scalar value skips fixation block (COND_INV_1665_3 outer false)
 		data        => { count => 42 },
 		config_dirs => [],
 	);
-	# Scalar value: ref($ref) ne 'HASH' → outer if is false → fixation skipped
+	# Scalar value: ref($ref) ne 'HASH' -> outer if is false -> fixation skipped
 	my $count = $cfg->get('count');
 	is($count, 42, 'scalar value returned correctly (fixation block not entered)');
 };
@@ -1735,8 +1735,8 @@ subtest '_load_data_reuse() - returns 1 not undef when Data::Reuse loads (BOOL_N
 			config_dirs => [],
 		);
 		my $result = $cfg->_load_data_reuse();
-		# BOOL_NEGATE: return 1 → return !1 = return '' (false)
-		# RETURN_UNDEF: return 1 → return undef
+		# BOOL_NEGATE: return 1 -> return !1 = return '' (false)
+		# RETURN_UNDEF: return 1 -> return undef
 		# Both mutations killed by checking the value is exactly 1
 		is($result, 1, '_load_data_reuse returns exactly 1 when Data::Reuse loads');
 		ok($result, '_load_data_reuse returns true (not negated)');
@@ -1804,8 +1804,8 @@ subtest 'encrypt_value() - returns well-formed ENC token, not undef (BOOL_NEGATE
 	);
 	my $token = $cfg->encrypt_value('my_plaintext');
 
-	# BOOL_NEGATE: return 'ENC[...]' → return !'ENC[...]' = return '' (empty string)
-	# RETURN_UNDEF: return 'ENC[...]' → return undef
+	# BOOL_NEGATE: return 'ENC[...]' -> return !'ENC[...]' = return '' (empty string)
+	# RETURN_UNDEF: return 'ENC[...]' -> return undef
 	# Both mutations killed by the following assertions:
 	ok(defined($token),  'encrypt_value returns defined value (not undef)');
 	ok(length($token) > 0, 'encrypt_value returns non-empty string');
@@ -1844,7 +1844,7 @@ subtest '_parse_config_string() - XML with XXE entity blocked (COND_INV_2592_5)'
 		my $result = eval {
 			$cfg->test_parse_config_string($xxe_xml, 'config.xml', 'test');
 		};
-		# If the condition were inverted (!~ → =~), XXE content would be allowed
+		# If the condition were inverted (!~ -> =~), XXE content would be allowed
 		# through and $result would contain /etc/passwd content under 'key'
 		ok(!defined($result) || !exists($result->{key}) || $result->{key} !~ /root:/,
 			'XXE entity not expanded in _parse_config_string (COND_INV_2592_5)');
@@ -1870,9 +1870,9 @@ subtest 'AUTOLOAD() - flat mode returns exact value (BOOL_NEGATE_2654_3 + RETURN
 		sep_char    => '_',
 	);
 
-	# BOOL_NEGATE: return $data->{$dot_key} → return !$data->{$dot_key}
-	#              → 'myapp' becomes '' (empty string, false), 9090 becomes ''
-	# RETURN_UNDEF: return $data->{$dot_key} → return undef
+	# BOOL_NEGATE: return $data->{$dot_key} -> return !$data->{$dot_key}
+	#              -> 'myapp' becomes '' (empty string, false), 9090 becomes ''
+	# RETURN_UNDEF: return $data->{$dot_key} -> return undef
 	# Both are killed by asserting the exact value via AUTOLOAD method call
 	my $name = $cfg->service_name();
 	is($name, 'myapp', 'AUTOLOAD flat mode: string value returned correctly');
@@ -1895,7 +1895,7 @@ subtest 'AUTOLOAD() - flat mode: returns second key when first absent (BOOL_NEGA
 		sep_char    => '_',
 	);
 	# 'svc_host' stored as 'svc_host' in flat hash (no dots to convert)
-	# AUTOLOAD method svc_host → dot_key = 'svc.host' (. separator), not found
+	# AUTOLOAD method svc_host -> dot_key = 'svc.host' (. separator), not found
 	# Falls to line 2655: $data->{'svc_host'} which IS found
 	my $host = $cfg->svc_host();
 	is($host, 'db.example.com', 'AUTOLOAD line 2655 fallback returns raw-key value');

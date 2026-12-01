@@ -17,6 +17,7 @@ t/coderefs.t
 t/comment-spelling.t
 t/config-general.t
 t/cover.t
+t/data_handle.t
 t/edge_cases.t
 t/eof.t
 t/eol.t
