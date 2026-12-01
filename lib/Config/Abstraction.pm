@@ -649,6 +649,9 @@ wrong place is visible without adding debugging output:
   # dies with: Config::Abstraction: no configuration found: searched for
   #   base.yaml, base.yml, ... in /etc/myapp
 
+Configuration supplied by C<data>, environment variables or command-line
+arguments counts, so only a completely empty merge croaks.
+
 False by default: C<new()> returns C<undef> when nothing is found, as described
 under L</COMMON PITFALLS>.  With C<lazy =E<gt> 1> the croak is deferred to the
 first accessor call, in the same way as schema validation.
@@ -927,6 +930,15 @@ sub new
 	# recompile it on every key lookup.
 	$self->{'_sep_re'} = qr/\Q$self->{'sep_char'}\E/;
 
+	# Keep the validation settings for reload(), copied from the same place the
+	# initial load takes them from: eager mode validates against the constructor
+	# options, lazy mode against the object's own (which include any supplied
+	# through 'defaults'), and lazy mode consumes the public keys on first use.
+	my $validation = $self->{'lazy'} ? $self : $params;
+	$self->{'_reload_schema'}     = $validation->{'schema'}     if($validation->{'schema'});
+	$self->{'_reload_validators'} = $validation->{'validators'} if($validation->{'validators'});
+	$self->{'_reload_checker'}    = $validation->{'checker'}    if($validation->{'checker'});
+
 	if(my $logger = $self->{'logger'}) {
 		if(!Scalar::Util::blessed($logger)) {
 			# Don't call $self->_load_driver('Log::Abstraction') as it can make a call to logger, which is yet to be set up
@@ -981,7 +993,7 @@ sub new
 		$self->_run_checker($checker);
 	}
 
-	if(defined($self->{'config'}) && scalar(keys %{$self->{'config'}})) {
+	if($self->_config_found()) {
 		return $self;
 	}
 	return undef;
@@ -1386,6 +1398,15 @@ sub _load_config
 
 	my $self = shift;
 
+	# Every load starts from scratch: reload() must not accumulate source
+	# records, and share_dir() or the required message must not report the
+	# findings of an earlier load.
+	$self->{'_source_records'} = [];
+	delete $self->{'_last_config_file'};
+	delete $self->{'_searched_dirs'};
+	delete $self->{'_searched_files'};
+	delete $self->{'_loaded_files'};
+
 	# Disable Hash::Merge cloning for the duration of this method.
 	# Storable::dclone (used when clone=1) cannot handle coderefs or blessed
 	# objects that may appear in the 'data' argument; sharing references is
@@ -1584,6 +1605,8 @@ sub _load_config
 				};
 				%merged = %{ merge( $full, \%merged ) };
 				push @{$merged{'config_path'}}, $path, @{$inc_paths};
+				# share_dir() needs this in flat mode too, where config_path is flattened.
+				$self->{'_last_config_file'} = @{$inc_paths} ? $inc_paths->[-1] : $path;
 			}
 		}
 
@@ -1828,6 +1851,8 @@ sub _load_config
 				}
 
 				push @{$merged{'config_path'}}, $path, @{$inc_paths};
+				# share_dir() needs this in flat mode too, where config_path is flattened.
+				$self->{'_last_config_file'} = @{$inc_paths} ? $inc_paths->[-1] : $path;
 			}
 		}
 	}
@@ -1894,6 +1919,10 @@ sub _load_config
 	# $self->{config} = $self->{flatten} ? flatten(\%merged) : unflatten(\%merged);
 	# Don't unflatten because of RT#166761
 	$self->{config} = $self->{flatten} ? flatten(\%merged) : \%merged;
+
+	# Keep the list of files for found().  In flatten mode config_path itself is
+	# flattened, so it cannot be read back from the config.
+	$self->{'_loaded_files'} = [ @{$merged{'config_path'} // []} ];
 
 	Hash::Merge::set_clone_behavior($saved_clone);
 
@@ -2117,6 +2146,243 @@ sub all
 	# }
 
 	return(scalar(keys %{$self->{'config'}})) ? $self->{'config'} : undef;
+}
+
+=head2 share_dir()
+
+Returns the directory holding the last configuration file that was loaded - the
+last entry in C<config_path> - so that a data file kept beside the configuration
+(templates, SQL, certificates) can be found without the caller knowing where the
+configuration came from.
+
+Returns C<undef> when no configuration file was loaded, for example when the
+configuration came from C<data>, environment variables or the command line only.
+
+=head3 EXAMPLE
+
+  my $cfg = Config::Abstraction->new(config_dirs => ['/etc/myapp']);
+  my $dir = $cfg->share_dir();    # /etc/myapp
+
+=head3 API SPECIFICATION
+
+=head4 Input
+
+  (none)
+
+=head4 Output
+
+  SCALAR  -- the directory of the last file in C<config_path>.
+  undef   -- when no configuration file was loaded.
+
+=head3 MESSAGES
+
+  (none)
+
+=cut
+
+sub share_dir
+{
+	my $self = shift;
+
+	$self->_ensure_loaded();
+
+	# Recorded while loading, because flatten mode turns config_path itself into
+	# dotted keys and the arrayref can no longer be read back.
+	my $file = $self->{'_last_config_file'};
+	return undef unless defined($file);
+
+	return File::Basename::dirname($file);
+}
+
+=head2 share_file(path, ...)
+
+Returns the full path of a data file stored beside the configuration file, by
+joining the parts onto C<share_dir()>.  An absolute first part is returned
+unchanged, in the same way that an absolute C<config_file> is used as it is.
+
+=head3 EXAMPLE
+
+  my $template = $cfg->share_file('templates', 'email.tt');
+  # /etc/myapp/templates/email.tt
+
+=head3 API SPECIFICATION
+
+=head4 Input
+
+  path    -- zero or more SCALAR parts of the path, joined under share_dir().
+             When the first part is absolute it is used as it is.
+  (none)  -- returns share_dir() itself.
+
+=head4 Output
+
+  SCALAR  -- the full path.
+
+=head3 MESSAGES
+
+  croaks   share_file() called with no configuration file loaded
+
+=cut
+
+sub share_file
+{
+	my ($self, @path) = @_;
+
+	my $dir = $self->share_dir()
+		or Carp::croak(ref($self) . ': share_file() called with no configuration file loaded');
+
+	if(@path && File::Spec->file_name_is_absolute($path[0])) {
+		return File::Spec->catfile(@path);
+	}
+
+	return File::Spec->catfile($dir, @path);
+}
+
+=head2 found()
+
+Returns an arrayref of the configuration files read by the most recent
+successful load, in load order - the same list as C<config_path>, but readable
+in flatten mode, where C<config_path> itself is flattened.  Returns an empty
+arrayref when the configuration came from C<data>, environment variables or the
+command line only.
+
+=head3 EXAMPLE
+
+  for my $file (@{$cfg->found()}) {
+      say "read $file";
+  }
+
+=head3 API SPECIFICATION
+
+=head4 Input
+
+  (none)
+
+=head4 Output
+
+  ARRAYREF  -- the files read by the last load, in load order.  Always
+               returns a new arrayref, so the caller cannot alter the object.
+
+=head3 MESSAGES
+
+  (none)
+
+=cut
+
+sub found
+{
+	my $self = shift;
+
+	$self->_ensure_loaded();
+
+	return [ @{$self->{'_loaded_files'} // []} ];
+}
+
+=head2 reload()
+
+Rebuilds the configuration from the original sources - files, environment
+variables and command-line arguments - on the same object, so that a long-running
+process can pick up a changed configuration without restarting:
+
+  $cfg->reload();
+  my $port = $cfg->get('database.port');
+
+Schema, validators, checker and the C<required> check run again against the new
+configuration.  If loading or validation fails, the object keeps the
+configuration it had before the call and the error is rethrown, so a process can
+carry on with the settings it already has:
+
+  eval { $cfg->reload() };
+  warn "still using the old configuration: $@" if $@;
+
+Without C<required =E<gt> 1> a reload that finds no configuration at all is not
+an error: it leaves the object empty, just as C<new()> would have returned
+C<undef>.  Set C<required =E<gt> 1> when a process should treat a vanished
+configuration as an error and keep the one it already has.
+
+Each load starts a fresh audit trail, so C<explain_sources()> reports one entry
+per source rather than one per load, and C<found()> lists only the files read by
+the latest load.  The environment (including C<{env_prefix}ENV>, C<PLACK_ENV>
+and C<NODE_ENV>), C<@ARGV> and the encryption key file are read again, so a
+changed environment, a different environment name and a rotated key all take
+effect.  References already returned by C<all()> or C<get()> still point at the
+old data: ask the object again after reloading.  On a C<lazy =E<gt> 1> object
+that has not been loaded yet, C<reload()> simply performs the first load.
+
+=head3 EXAMPLE
+
+  my $cfg = Config::Abstraction->new(config_dirs => ['/etc/myapp']);
+  # ... later, after editing /etc/myapp/local.yaml
+  $cfg->reload();
+
+=head3 API SPECIFICATION
+
+=head4 Input
+
+  (none)
+
+=head4 Output
+
+  the object itself, so calls can be chained.
+
+=head3 MESSAGES
+
+  croaks   any error raised while loading or validating the new configuration;
+           the previous configuration has been restored when it does.
+
+=cut
+
+sub reload
+{
+	my $self = shift;
+
+	# The previous configuration stays in place until the new one is complete,
+	# so a failed reload leaves a long-running process serving what it had.
+	my @state = qw(config lazy _source_records _last_config_file _searched_dirs _searched_files _loaded_files);
+	my %saved = map { $_ => $self->{$_} } @state;
+	my $clone_behavior = Hash::Merge::get_clone_behavior();
+
+	my $ok = eval {
+		delete $self->{'lazy'};
+		$self->_load_config();
+		$self->_run_reload_validation();
+		1;
+	};
+
+	if(!$ok) {
+		my $error = $@;
+		for my $key (@state) {
+			if(defined($saved{$key})) {
+				$self->{$key} = $saved{$key};
+			} else {
+				delete $self->{$key};
+			}
+		}
+		# _load_config() cannot restore this itself if it dies partway through.
+		Hash::Merge::set_clone_behavior($clone_behavior);
+		Carp::croak($error);
+	}
+
+	return $self;
+}
+
+# Validate a freshly loaded configuration for reload(), from the copies taken at
+# construction: lazy mode moves the public options into _lazy_* keys.
+sub _run_reload_validation
+{
+	my $self = shift;
+
+	if($self->{'required'} && !$self->_config_found()) {
+		Carp::croak($self->_no_config_message());
+	}
+	if(my $schema = $self->{'_reload_schema'}) {
+		$self->{'config'} = Params::Validate::Strict::validate_strict(schema => $schema, input => $self->{'config'});
+	}
+	if(my $validators = $self->{'_reload_validators'}) {
+		$self->_run_validators($validators);
+	}
+	if(my $checker = $self->{'_reload_checker'}) {
+		$self->_run_checker($checker);
+	}
 }
 
 =head2 explain_sources()

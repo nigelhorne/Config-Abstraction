@@ -8,8 +8,22 @@ Revision history for Config::Abstraction - Merge and manage configuration data f
 	  where the object is created.  The default is unchanged: without required
 	  new() still returns undef.  With lazy => 1 the croak is deferred to the
 	  first accessor call, in the same way as schema validation.
-	- New tests in t/unit.t cover the croak, its message, the deferred lazy
-	  form, and the unchanged default.
+	- New share_dir() and share_file() methods: resolve a data file kept beside
+	  the configuration (templates, SQL, certificates) relative to the last
+	  configuration file loaded.  share_dir() returns undef, and share_file()
+	  croaks, when the configuration came only from data, environment variables
+	  or the command line, since neither has a directory to resolve against.
+	- New reload() method: rebuild the configuration from its sources on the same
+	  object, for long-running processes.  Schema, validators, checker and the
+	  required check run again, and if loading or validation fails the previous
+	  configuration is kept and the error rethrown.  Source records, the file
+	  list, the share directory and the searched-file lists are reset on every
+	  load, so explain_sources() no longer accumulates duplicate entries when a
+	  configuration is rebuilt.
+	- New found() method: an arrayref of the files read by the last load, which
+	  also works in flatten mode where config_path itself is flattened.
+	- New tests in t/unit.t cover required, share_dir(), share_file(), reload()
+	  and found().
 
 0.43	Tue Nov 17 09:40:47 AM EST 2026
 	[ Behaviour Changes ]
