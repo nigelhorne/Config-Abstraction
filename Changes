@@ -14,6 +14,12 @@ Revision history for Config::Abstraction - Merge and manage configuration data f
 	  with STDERR closed.
 
 	[ Bug Fixes ]
+	- With XML::Simple absent, an Apache-style config_file such as
+	  "<server>...</server>" followed by plain "key value" lines was read by
+	  XML::PP, which silently dropped everything after the first element.  It
+	  is now offered to Config::General first whenever the text (without an
+	  XML declaration) is not exactly one XML element, as the XML::Simple path
+	  already did.
 	- A malformed config_file (for example broken XML) no longer makes new()
 	  die with "Can't use string as a HASH ref" when other configuration is
 	  present and no logger is set; the file is skipped with a warning.

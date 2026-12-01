@@ -2050,5 +2050,29 @@ subtest 'memory_cycle_ok: explain_sources result' => sub {
 	Test::Memory::Cycle::memory_cycle_ok($cfg->explain_sources(), 'explain_sources result');
 };
 
+# ===========================================================================
+# _is_single_xml_document() - shape test used before trusting XML::PP
+# ===========================================================================
+subtest '_is_single_xml_document() - one element and nothing else' => sub {
+	my @cases = (
+		['one root',                 '<config><a>1</a></config>',                    1],
+		['declaration and root',     qq{<?xml version="1.0"?>\n<c><a x="1"/></c>\n}, 1],
+		['comment before the root',  "<!-- hi -->\n<c><b/></c>",                     1],
+		['self-closing root',        '<c/>',                                         1],
+		['CDATA containing <',       '<a><![CDATA[ 1 < 2 ]]></a>',                   1],
+		['Apache block, trailing',   "<server>\n port 80\n</server>\nflag on\n",     0],
+		['two top-level elements',   "<a>1</a>\n<b>2</b>",                           0],
+		['text before the root',     "x=1\n<a>1</a>",                                0],
+		['text after a close tag',   '<a><b></a>x',                                  0],
+		['never closed',             '<a><b>',                                       0],
+		['no markup at all',         'just words',                                   0],
+		['empty string',             '',                                             0],
+	);
+	for my $case (@cases) {
+		my ($name, $text, $expected) = @{$case};
+		is(Config::Abstraction::_is_single_xml_document($text), $expected, $name);
+	}
+};
+
 done_testing();
 

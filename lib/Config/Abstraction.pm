@@ -2084,9 +2084,60 @@ sub _parse_xml_text
 	}
 	# XML::PP is the fallback when XML::Simple is absent
 	if($self->_load_driver('XML::PP')) {
-		return $self->_parse_xml_pp($text) // $text;
+		my $parsed = $self->_parse_xml_pp($text);
+		# XML::PP is lenient: it reports no error for Apache-style blocks or
+		# trailing text, and just drops what follows the first element.  So,
+		# as in the XML::Simple branch, give Config::General a turn when the
+		# text without a declaration cannot be one XML document.
+		if(($text !~ /^\s*<\?xml/) && (!$parsed || !_is_single_xml_document($text))) {
+			if(my $general = $self->_load_config_general($path, $text)) {
+				$self->{'type'} = 'Config::General';
+				return $general;
+			}
+		}
+		return $parsed // $text;
 	}
 	return $text;
+}
+
+# Purpose:      Tell whether text could be one XML document.
+# Entry:        $text is the content of a file.
+# Exit status:  True when, ignoring comments and CDATA, the text is exactly
+#               one element with nothing before or after it; false for
+#               several top-level elements, stray text, or unbalanced tags.
+# Side effects: None.
+# Why:          Apache-style configuration (<block>...</block> beside plain
+#               "key value" lines) looks like XML, and XML::PP does not
+#               complain about it.  This is a cheap shape test, not a
+#               validator: it does not check tag names against each other.
+sub _is_single_xml_document
+{
+	my $text = $_[0];
+
+	$text =~ s/<!--.*?-->//sg;
+	$text =~ s/<!\[CDATA\[.*?\]\]>//sg;
+	$text =~ s/<\?.*?\?>//sg;
+	$text =~ s/^\s+|\s+$//g;
+
+	my ($depth, $roots) = (0, 0);
+	my $position = 0;
+	# Walk the tags; text at depth 0 means something sits outside the root
+	while($text =~ /\G([^<]*)<(\/?)[^\s<>\/!?][^<>]*?(\/?)>/gc) {
+		my ($before, $closing, $self_closing) = ($1, $2, $3);
+		return 0 if(!$depth && length($before));
+		if($closing) {
+			return 0 unless $depth--;
+		} elsif($self_closing) {
+			$roots++ unless $depth;
+		} else {
+			$roots++ unless $depth;
+			$depth++;
+		}
+		$position = pos($text);
+		# A second root element means it is not one document
+		return 0 if($roots > 1);
+	}
+	return (($depth == 0) && ($roots == 1) && ($position == length($text))) ? 1 : 0;
 }
 
 # Purpose:      Parse content that looks like JSON.
