@@ -1,6 +1,6 @@
 Revision history for Config::Abstraction - Merge and manage configuration data from different sources
 
-0.44
+0.44	Tue Dec  1 09:12:03 PM EST 2026
 	[ Behaviour Changes ]
 	- When XML::Simple is absent and XML::PP cannot parse a config_file that
 	  looks like XML, the remaining parsers (YAML, TOML, INI, Config::Auto,
