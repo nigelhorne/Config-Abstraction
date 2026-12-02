@@ -20,7 +20,7 @@ https://pjcj.net
 <h1>Branch Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">blib/lib/Config/Abstraction.pm</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">84.6%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">84.8%</td></tr>
 </table>
 <div><br/></div>
 <table>
@@ -76,7 +76,7 @@ https://pjcj.net
 <tr><td class="h"><a id="L1148">1148</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (defined $raw)</td></tr>
 <tr><td class="h"><a id="L1153">1153</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (defined $raw)</td></tr>
 <tr><td class="h"><a id="L1158">1158</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $kf and -f $kf)</td></tr>
-<tr><td class="h"><a id="L1159">1159</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless open my $fh, &quot;&lt;&quot;, $kf</td></tr>
+<tr><td class="h"><a id="L1159">1159</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless open my $fh, &quot;&lt;&quot;, $kf</td></tr>
 <tr><td class="h"><a id="L1163">1163</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $raw</td></tr>
 <tr><td class="h"><a id="L1167">1167</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $raw</td></tr>
 <tr><td class="h"><a id="L1177">1177</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if length $raw == $_AES_KEY_SIZE</td></tr>
@@ -263,188 +263,188 @@ https://pjcj.net
 <tr><td class="h"><a id="L2262">2262</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless $self-&gt;_load_driver(&quot;XML::Simple&quot;, [&quot;XMLin&quot;])</td></tr>
 <tr><td class="h"><a id="L2264">2264</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if not defined $xml_raw or $xml_raw =~ /$_XXE_ENTITY/</td></tr>
 <tr><td class="h"><a id="L2280">2280</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless $self-&gt;_load_driver(&quot;Config::Abstract&quot;)</td></tr>
-<tr><td class="h"><a id="L2282">2282</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless open my $old_stderr, &quot;&gt;&amp;&quot;, \*STDERR</td></tr>
-<tr><td class="h"><a id="L2289">2289</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if $err or not $settings</td></tr>
-<tr><td class="h"><a id="L2292">2292</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">scalar keys %{$data;} ? :</td></tr>
-<tr><td class="h"><a id="L2313">2313</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($data = $parser-&gt;parse)</td></tr>
-<tr><td class="h"><a id="L2318">2318</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot;)</td></tr>
-<tr><td class="h"><a id="L2320">2320</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($data = $self-&gt;_load_config_general($path, $text))</td></tr>
-<tr><td class="h"><a id="L2325">2325</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $auto_err</td></tr>
-<tr><td class="h"><a id="L2380">2380</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $key</td></tr>
-<tr><td class="h"><a id="L2384">2384</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;flatten&#39;})</td></tr>
-<tr><td class="h"><a id="L2389">2389</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ref $ref eq &quot;HASH&quot;</td></tr>
-<tr><td class="h"><a id="L2390">2390</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless exists $ref-&gt;{$part}</td></tr>
-<tr><td class="h"><a id="L2393">2393</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $ref and ref $ref eq &quot;HASH&quot; and not $self-&gt;{&#39;no_fixate&#39;})</td></tr>
-<tr><td class="h"><a id="L2394">2394</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($self-&gt;_load_data_reuse)</td></tr>
-<tr><td class="h"><a id="L2395">2395</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (ref $ref eq &#39;HASH&#39;) { }</td></tr>
+<tr><td class="h"><a id="L2283">2283</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless open my $old_stderr, &quot;&gt;&amp;&quot;, \*STDERR</td></tr>
+<tr><td class="h"><a id="L2291">2291</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if $err or not $settings</td></tr>
+<tr><td class="h"><a id="L2294">2294</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">scalar keys %{$data;} ? :</td></tr>
+<tr><td class="h"><a id="L2315">2315</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($data = $parser-&gt;parse)</td></tr>
+<tr><td class="h"><a id="L2320">2320</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot;)</td></tr>
+<tr><td class="h"><a id="L2322">2322</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($data = $self-&gt;_load_config_general($path, $text))</td></tr>
+<tr><td class="h"><a id="L2327">2327</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $auto_err</td></tr>
+<tr><td class="h"><a id="L2382">2382</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $key</td></tr>
+<tr><td class="h"><a id="L2386">2386</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;flatten&#39;})</td></tr>
+<tr><td class="h"><a id="L2391">2391</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ref $ref eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L2392">2392</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless exists $ref-&gt;{$part}</td></tr>
+<tr><td class="h"><a id="L2395">2395</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $ref and ref $ref eq &quot;HASH&quot; and not $self-&gt;{&#39;no_fixate&#39;})</td></tr>
+<tr><td class="h"><a id="L2396">2396</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($self-&gt;_load_data_reuse)</td></tr>
+<tr><td class="h"><a id="L2397">2397</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (ref $ref eq &#39;HASH&#39;) { }</td></tr>
 <tr><td class="h"></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">elsif (ref $ref eq &#39;ARRAY&#39;) { }</td></tr>
-<tr><td class="h"><a id="L2396">2396</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless (tied %$ref)</td></tr>
-<tr><td class="h"><a id="L2420">2420</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;no_fixate&#39;}</td></tr>
-<tr><td class="h"><a id="L2423">2423</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;reuse_loaded&#39;}</td></tr>
-<tr><td class="h"><a id="L2424">2424</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;reuse_failed&#39;}</td></tr>
-<tr><td class="h"><a id="L2430">2430</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($@)</td></tr>
-<tr><td class="h"><a id="L2477">2477</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $key</td></tr>
-<tr><td class="h"><a id="L2481">2481</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;flatten&#39;})</td></tr>
-<tr><td class="h"><a id="L2482">2482</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">exists $self-&gt;{&#39;config&#39;}{$key} ? :</td></tr>
-<tr><td class="h"><a id="L2486">2486</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ref $ref eq &quot;HASH&quot;</td></tr>
-<tr><td class="h"><a id="L2487">2487</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless exists $ref-&gt;{$part}</td></tr>
-<tr><td class="h"><a id="L2536">2536</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $self-&gt;{&#39;config&#39;}</td></tr>
-<tr><td class="h"><a id="L2543">2543</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">scalar keys %{$$self{&#39;config&#39;};} ? :</td></tr>
-<tr><td class="h"><a id="L2587">2587</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $file</td></tr>
-<tr><td class="h"><a id="L2625">2625</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless my $dir = $self-&gt;share_dir</td></tr>
-<tr><td class="h"><a id="L2628">2628</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (@path and &quot;File::Spec&quot;-&gt;file_name_is_absolute($path[0]))</td></tr>
-<tr><td class="h"><a id="L2746">2746</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($ok)</td></tr>
-<tr><td class="h"><a id="L2749">2749</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $saved{$key}) { }</td></tr>
-<tr><td class="h"><a id="L2769">2769</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;required&#39;} and not $self-&gt;_config_found)</td></tr>
-<tr><td class="h"><a id="L2772">2772</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $schema = $self-&gt;{&#39;_reload_schema&#39;})</td></tr>
-<tr><td class="h"><a id="L2775">2775</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $validators = $self-&gt;{&#39;_reload_validators&#39;})</td></tr>
-<tr><td class="h"><a id="L2778">2778</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (my $checker = $self-&gt;{&#39;_reload_checker&#39;})</td></tr>
-<tr><td class="h"><a id="L2886">2886</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $layer-&gt;{&#39;flat_data&#39;}{$key})</td></tr>
-<tr><td class="h"><a id="L2915">2915</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $key</td></tr>
-<tr><td class="h"><a id="L2920">2920</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$sep eq &#39;.&#39; ? :</td></tr>
-<tr><td class="h"><a id="L2924">2924</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $layer-&gt;{&#39;type&#39;} eq $type</td></tr>
-<tr><td class="h"><a id="L2925">2925</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $layer-&gt;{&#39;flat_data&#39;}{$flat_key})</td></tr>
-<tr><td class="h"><a id="L2962">2962</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
-<tr><td class="h"><a id="L2993">2993</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
-<tr><td class="h"><a id="L3028">3028</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
-<tr><td class="h"><a id="L3063">3063</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
-<tr><td class="h"><a id="L3127">3127</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless my $key = $self-&gt;_get_encryption_key</td></tr>
-<tr><td class="h"><a id="L3130">3130</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($self-&gt;_load_driver(&quot;Crypt::AuthEnc::GCM&quot;))</td></tr>
-<tr><td class="h"><a id="L3133">3133</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($self-&gt;_load_driver(&quot;Crypt::PRNG&quot;, [&quot;random_bytes&quot;]))</td></tr>
-<tr><td class="h"><a id="L3201">3201</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if scalar @_ == 0</td></tr>
-<tr><td class="h"><a id="L3205">3205</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $defaults</td></tr>
-<tr><td class="h"><a id="L3220">3220</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $config-&gt;{&#39;global&#39;})</td></tr>
-<tr><td class="h"><a id="L3221">3221</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($params-&gt;{&#39;deep&#39;}) { }</td></tr>
-<tr><td class="h"><a id="L3228">3228</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($section and exists $config-&gt;{$section})</td></tr>
-<tr><td class="h"><a id="L3232">3232</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($params-&gt;{&#39;merge&#39;}) { }</td></tr>
-<tr><td class="h"><a id="L3250">3250</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;loaded&#39;}{$driver}</td></tr>
-<tr><td class="h"><a id="L3251">3251</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;failed&#39;}{$driver}</td></tr>
-<tr><td class="h"><a id="L3257">3257</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($@)</td></tr>
-<tr><td class="h"><a id="L3258">3258</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $logger = $self-&gt;{&#39;logger&#39;})</td></tr>
-<tr><td class="h"><a id="L3280">3280</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless $self-&gt;_load_driver(&quot;Config::General&quot;)</td></tr>
-<tr><td class="h"><a id="L3283">3283</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless defined $content</td></tr>
-<tr><td class="h"><a id="L3284">3284</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if $content =~ /\A#!/</td></tr>
-<tr><td class="h"><a id="L3286">3286</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($content =~ /^\s*&lt;&lt;\s*include\b/im)</td></tr>
-<tr><td class="h"><a id="L3300">3300</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($@)</td></tr>
-<tr><td class="h"><a id="L3301">3301</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (my $logger = $self-&gt;{&#39;logger&#39;}) { }</td></tr>
-<tr><td class="h"><a id="L3309">3309</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">scalar keys %conf ? :</td></tr>
-<tr><td class="h"><a id="L3320">3320</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless defined $raw</td></tr>
-<tr><td class="h"><a id="L3322">3322</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $raw =~ /\A#!/</td></tr>
-<tr><td class="h"><a id="L3327">3327</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($path =~ /\.ya?ml$/i) { }</td></tr>
+<tr><td class="h"><a id="L2398">2398</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless (tied %$ref)</td></tr>
+<tr><td class="h"><a id="L2422">2422</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;no_fixate&#39;}</td></tr>
+<tr><td class="h"><a id="L2425">2425</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;reuse_loaded&#39;}</td></tr>
+<tr><td class="h"><a id="L2426">2426</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;reuse_failed&#39;}</td></tr>
+<tr><td class="h"><a id="L2432">2432</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($@)</td></tr>
+<tr><td class="h"><a id="L2479">2479</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $key</td></tr>
+<tr><td class="h"><a id="L2483">2483</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;flatten&#39;})</td></tr>
+<tr><td class="h"><a id="L2484">2484</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">exists $self-&gt;{&#39;config&#39;}{$key} ? :</td></tr>
+<tr><td class="h"><a id="L2488">2488</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ref $ref eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L2489">2489</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless exists $ref-&gt;{$part}</td></tr>
+<tr><td class="h"><a id="L2538">2538</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $self-&gt;{&#39;config&#39;}</td></tr>
+<tr><td class="h"><a id="L2545">2545</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">scalar keys %{$$self{&#39;config&#39;};} ? :</td></tr>
+<tr><td class="h"><a id="L2589">2589</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $file</td></tr>
+<tr><td class="h"><a id="L2627">2627</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless my $dir = $self-&gt;share_dir</td></tr>
+<tr><td class="h"><a id="L2630">2630</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (@path and &quot;File::Spec&quot;-&gt;file_name_is_absolute($path[0]))</td></tr>
+<tr><td class="h"><a id="L2748">2748</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($ok)</td></tr>
+<tr><td class="h"><a id="L2751">2751</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $saved{$key}) { }</td></tr>
+<tr><td class="h"><a id="L2771">2771</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;required&#39;} and not $self-&gt;_config_found)</td></tr>
+<tr><td class="h"><a id="L2774">2774</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $schema = $self-&gt;{&#39;_reload_schema&#39;})</td></tr>
+<tr><td class="h"><a id="L2777">2777</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $validators = $self-&gt;{&#39;_reload_validators&#39;})</td></tr>
+<tr><td class="h"><a id="L2780">2780</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (my $checker = $self-&gt;{&#39;_reload_checker&#39;})</td></tr>
+<tr><td class="h"><a id="L2888">2888</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $layer-&gt;{&#39;flat_data&#39;}{$key})</td></tr>
+<tr><td class="h"><a id="L2917">2917</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $key</td></tr>
+<tr><td class="h"><a id="L2922">2922</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$sep eq &#39;.&#39; ? :</td></tr>
+<tr><td class="h"><a id="L2926">2926</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $layer-&gt;{&#39;type&#39;} eq $type</td></tr>
+<tr><td class="h"><a id="L2927">2927</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $layer-&gt;{&#39;flat_data&#39;}{$flat_key})</td></tr>
+<tr><td class="h"><a id="L2964">2964</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
+<tr><td class="h"><a id="L2995">2995</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
+<tr><td class="h"><a id="L3030">3030</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
+<tr><td class="h"><a id="L3065">3065</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$found ? :</td></tr>
+<tr><td class="h"><a id="L3129">3129</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless my $key = $self-&gt;_get_encryption_key</td></tr>
+<tr><td class="h"><a id="L3132">3132</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($self-&gt;_load_driver(&quot;Crypt::AuthEnc::GCM&quot;))</td></tr>
+<tr><td class="h"><a id="L3135">3135</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($self-&gt;_load_driver(&quot;Crypt::PRNG&quot;, [&quot;random_bytes&quot;]))</td></tr>
+<tr><td class="h"><a id="L3203">3203</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if scalar @_ == 0</td></tr>
+<tr><td class="h"><a id="L3207">3207</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $defaults</td></tr>
+<tr><td class="h"><a id="L3222">3222</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $config-&gt;{&#39;global&#39;})</td></tr>
+<tr><td class="h"><a id="L3223">3223</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($params-&gt;{&#39;deep&#39;}) { }</td></tr>
+<tr><td class="h"><a id="L3230">3230</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($section and exists $config-&gt;{$section})</td></tr>
+<tr><td class="h"><a id="L3234">3234</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($params-&gt;{&#39;merge&#39;}) { }</td></tr>
+<tr><td class="h"><a id="L3252">3252</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;loaded&#39;}{$driver}</td></tr>
+<tr><td class="h"><a id="L3253">3253</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $self-&gt;{&#39;failed&#39;}{$driver}</td></tr>
+<tr><td class="h"><a id="L3259">3259</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($@)</td></tr>
+<tr><td class="h"><a id="L3260">3260</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $logger = $self-&gt;{&#39;logger&#39;})</td></tr>
+<tr><td class="h"><a id="L3282">3282</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless $self-&gt;_load_driver(&quot;Config::General&quot;)</td></tr>
+<tr><td class="h"><a id="L3285">3285</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless defined $content</td></tr>
+<tr><td class="h"><a id="L3286">3286</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if $content =~ /\A#!/</td></tr>
+<tr><td class="h"><a id="L3288">3288</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($content =~ /^\s*&lt;&lt;\s*include\b/im)</td></tr>
+<tr><td class="h"><a id="L3302">3302</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($@)</td></tr>
+<tr><td class="h"><a id="L3303">3303</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (my $logger = $self-&gt;{&#39;logger&#39;}) { }</td></tr>
+<tr><td class="h"><a id="L3311">3311</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">scalar keys %conf ? :</td></tr>
+<tr><td class="h"><a id="L3322">3322</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless defined $raw</td></tr>
+<tr><td class="h"><a id="L3324">3324</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $raw =~ /\A#!/</td></tr>
+<tr><td class="h"><a id="L3329">3329</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($path =~ /\.ya?ml$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($path =~ /\.json$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">elsif ($path =~ /\.xml$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($path =~ /\.ini$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($path =~ /\.toml$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">elsif ($path =~ /\.(?:conf|cnf)$/i) { }</td></tr>
-<tr><td class="h"><a id="L3328">3328</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $self-&gt;_load_driver(&quot;YAML::XS&quot;, [&quot;Load&quot;])</td></tr>
-<tr><td class="h"><a id="L3330">3330</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $@</td></tr>
-<tr><td class="h"><a id="L3331">3331</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ref $data</td></tr>
-<tr><td class="h"><a id="L3334">3334</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $@</td></tr>
-<tr><td class="h"><a id="L3336">3336</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($raw =~ /$_XXE_ENTITY/)</td></tr>
-<tr><td class="h"><a id="L3340">3340</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($self-&gt;_load_driver(&#39;XML::Simple&#39;, [&#39;XMLin&#39;])) { }</td></tr>
+<tr><td class="h"><a id="L3330">3330</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $self-&gt;_load_driver(&quot;YAML::XS&quot;, [&quot;Load&quot;])</td></tr>
+<tr><td class="h"><a id="L3332">3332</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $@</td></tr>
+<tr><td class="h"><a id="L3333">3333</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ref $data</td></tr>
+<tr><td class="h"><a id="L3336">3336</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $@</td></tr>
+<tr><td class="h"><a id="L3338">3338</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($raw =~ /$_XXE_ENTITY/)</td></tr>
+<tr><td class="h"><a id="L3342">3342</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ($self-&gt;_load_driver(&#39;XML::Simple&#39;, [&#39;XMLin&#39;])) { }</td></tr>
 <tr><td class="h"></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">elsif ($self-&gt;_load_driver(&#39;XML::PP&#39;)) { }</td></tr>
-<tr><td class="h"><a id="L3342">3342</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if $@</td></tr>
-<tr><td class="h"><a id="L3345">3345</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (my $tree = eval {
+<tr><td class="h"><a id="L3344">3344</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if $@</td></tr>
+<tr><td class="h"><a id="L3347">3347</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if (my $tree = eval {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$xml_pp-&gt;parse(\$raw)
 }
 })</td></tr>
-<tr><td class="h"><a id="L3347">3347</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ref $data eq &quot;HASH&quot; and $data-&gt;{&#39;config&#39;}</td></tr>
-<tr><td class="h"><a id="L3351">3351</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $self-&gt;_load_driver(&quot;Config::IniFiles&quot;)</td></tr>
-<tr><td class="h"><a id="L3353">3353</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ($data)</td></tr>
-<tr><td class="h"><a id="L3358">3358</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $self-&gt;_load_driver(&quot;TOML::Tiny&quot;, [&quot;from_toml&quot;])</td></tr>
-<tr><td class="h"><a id="L3360">3360</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $err</td></tr>
-<tr><td class="h"><a id="L3365">3365</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($raw =~ /^\s*\{/ and $self-&gt;_load_driver(&quot;JSON::Parse&quot;))</td></tr>
-<tr><td class="h"><a id="L3367">3367</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $is_json</td></tr>
-<tr><td class="h"><a id="L3369">3369</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (ref $data ne &quot;HASH&quot; and not $raw =~ /$_XXE_ENTITY/ and $self-&gt;_load_driver(&quot;YAML::XS&quot;, [&quot;Load&quot;]))</td></tr>
-<tr><td class="h"><a id="L3371">3371</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ref $data</td></tr>
-<tr><td class="h"><a id="L3373">3373</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot; and $self-&gt;_load_driver(&quot;TOML::Tiny&quot;, [&quot;from_toml&quot;]))</td></tr>
-<tr><td class="h"><a id="L3375">3375</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if not $err and ref $toml eq &quot;HASH&quot; and scalar keys %{$toml;}</td></tr>
-<tr><td class="h"><a id="L3377">3377</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot;)</td></tr>
-<tr><td class="h"><a id="L3382">3382</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">ref $data eq &#39;HASH&#39; ? :</td></tr>
-<tr><td class="h"><a id="L3392">3392</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $path eq $r or index($path, &quot;$r/&quot;) == 0</td></tr>
-<tr><td class="h"><a id="L3415">3415</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $self-&gt;{&#39;allow_includes&#39;} and ref $data eq &quot;HASH&quot;</td></tr>
-<tr><td class="h"><a id="L3418">3418</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless exists $data-&gt;{$key}</td></tr>
-<tr><td class="h"><a id="L3426">3426</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($stack)</td></tr>
-<tr><td class="h"><a id="L3429">3429</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">defined $self-&gt;{&#39;include_dirs&#39;} ? :</td></tr>
+<tr><td class="h"><a id="L3349">3349</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if ref $data eq &quot;HASH&quot; and $data-&gt;{&#39;config&#39;}</td></tr>
+<tr><td class="h"><a id="L3353">3353</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $self-&gt;_load_driver(&quot;Config::IniFiles&quot;)</td></tr>
+<tr><td class="h"><a id="L3355">3355</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ($data)</td></tr>
+<tr><td class="h"><a id="L3360">3360</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $self-&gt;_load_driver(&quot;TOML::Tiny&quot;, [&quot;from_toml&quot;])</td></tr>
+<tr><td class="h"><a id="L3362">3362</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $err</td></tr>
+<tr><td class="h"><a id="L3367">3367</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($raw =~ /^\s*\{/ and $self-&gt;_load_driver(&quot;JSON::Parse&quot;))</td></tr>
+<tr><td class="h"><a id="L3369">3369</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $is_json</td></tr>
+<tr><td class="h"><a id="L3371">3371</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if (ref $data ne &quot;HASH&quot; and not $raw =~ /$_XXE_ENTITY/ and $self-&gt;_load_driver(&quot;YAML::XS&quot;, [&quot;Load&quot;]))</td></tr>
+<tr><td class="h"><a id="L3373">3373</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ref $data</td></tr>
+<tr><td class="h"><a id="L3375">3375</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot; and $self-&gt;_load_driver(&quot;TOML::Tiny&quot;, [&quot;from_toml&quot;]))</td></tr>
+<tr><td class="h"><a id="L3377">3377</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if not $err and ref $toml eq &quot;HASH&quot; and scalar keys %{$toml;}</td></tr>
+<tr><td class="h"><a id="L3379">3379</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot;)</td></tr>
+<tr><td class="h"><a id="L3384">3384</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">ref $data eq &#39;HASH&#39; ? :</td></tr>
+<tr><td class="h"><a id="L3394">3394</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $path eq $r or index($path, &quot;$r/&quot;) == 0</td></tr>
+<tr><td class="h"><a id="L3417">3417</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $self-&gt;{&#39;allow_includes&#39;} and ref $data eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L3420">3420</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless exists $data-&gt;{$key}</td></tr>
+<tr><td class="h"><a id="L3428">3428</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($stack)</td></tr>
+<tr><td class="h"><a id="L3431">3431</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">defined $self-&gt;{&#39;include_dirs&#39;} ? :</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">ref $self-&gt;{&#39;include_dirs&#39;} eq &#39;ARRAY&#39; ? :</td></tr>
-<tr><td class="h"><a id="L3430">3430</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $_</td></tr>
-<tr><td class="h"><a id="L3434">3434</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (scalar @{$stack;} &gt; $max_depth)</td></tr>
-<tr><td class="h"><a id="L3439">3439</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">ref $spec eq &#39;ARRAY&#39; ? :</td></tr>
-<tr><td class="h"><a id="L3440">3440</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless defined $inc</td></tr>
-<tr><td class="h"><a id="L3441">3441</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $inc or not length $inc)</td></tr>
-<tr><td class="h"><a id="L3446">3446</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">&#39;File::Spec&#39;-&gt;file_name_is_absolute($inc) ? :</td></tr>
-<tr><td class="h"><a id="L3448">3448</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($target =~ /[*?\[{]/)</td></tr>
-<tr><td class="h"><a id="L3455">3455</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (defined $tr and -f $tr)</td></tr>
-<tr><td class="h"><a id="L3456">3456</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $t eq $target</td></tr>
-<tr><td class="h"><a id="L3459">3459</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (_path_within($tr, $roots))</td></tr>
-<tr><td class="h"><a id="L3462">3462</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (grep {$_ eq $tr;} @{$stack;})</td></tr>
-<tr><td class="h"><a id="L3465">3465</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (defined $_RUNNING_SCRIPT and $tr eq $_RUNNING_SCRIPT)</td></tr>
-<tr><td class="h"><a id="L3468">3468</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless (-r $tr)</td></tr>
-<tr><td class="h"><a id="L3474">3474</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $inc_data ne &quot;HASH&quot;)</td></tr>
-<tr><td class="h"><a id="L3490">3490</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">scalar keys %acc ? :</td></tr>
-<tr><td class="h"><a id="L3516">3516</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $memo{$name}</td></tr>
-<tr><td class="h"><a id="L3520">3520</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $root-&gt;{$name}) { }</td></tr>
-<tr><td class="h"><a id="L3524">3524</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $node eq &#39;HASH&#39; and exists $node-&gt;{$part}) { }</td></tr>
-<tr><td class="h"><a id="L3532">3532</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $found</td></tr>
-<tr><td class="h"><a id="L3534">3534</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $found and defined $value</td></tr>
-<tr><td class="h"><a id="L3536">3536</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $value)</td></tr>
-<tr><td class="h"><a id="L3539">3539</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($busy{$name})</td></tr>
-<tr><td class="h"><a id="L3551">3551</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if not defined $str or ref $str or not $str =~ /\$/ or $str =~ /^ENC\[/</td></tr>
-<tr><td class="h"><a id="L3556">3556</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (not defined $spec) { }</td></tr>
-<tr><td class="h"><a id="L3561">3561</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless length $name</td></tr>
-<tr><td class="h"><a id="L3564">3564</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($name =~ /^env:(.+)$/i) { }</td></tr>
-<tr><td class="h"><a id="L3566">3566</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">defined $ENV{$var} ? :</td></tr>
-<tr><td class="h"><a id="L3570">3570</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($ok) { }</td></tr>
+<tr><td class="h"><a id="L3432">3432</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $_</td></tr>
+<tr><td class="h"><a id="L3436">3436</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (scalar @{$stack;} &gt; $max_depth)</td></tr>
+<tr><td class="h"><a id="L3441">3441</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">ref $spec eq &#39;ARRAY&#39; ? :</td></tr>
+<tr><td class="h"><a id="L3442">3442</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless defined $inc</td></tr>
+<tr><td class="h"><a id="L3443">3443</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $inc or not length $inc)</td></tr>
+<tr><td class="h"><a id="L3448">3448</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">&#39;File::Spec&#39;-&gt;file_name_is_absolute($inc) ? :</td></tr>
+<tr><td class="h"><a id="L3450">3450</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($target =~ /[*?\[{]/)</td></tr>
+<tr><td class="h"><a id="L3457">3457</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (defined $tr and -f $tr)</td></tr>
+<tr><td class="h"><a id="L3458">3458</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $t eq $target</td></tr>
+<tr><td class="h"><a id="L3461">3461</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (_path_within($tr, $roots))</td></tr>
+<tr><td class="h"><a id="L3464">3464</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (grep {$_ eq $tr;} @{$stack;})</td></tr>
+<tr><td class="h"><a id="L3467">3467</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (defined $_RUNNING_SCRIPT and $tr eq $_RUNNING_SCRIPT)</td></tr>
+<tr><td class="h"><a id="L3470">3470</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless (-r $tr)</td></tr>
+<tr><td class="h"><a id="L3476">3476</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $inc_data ne &quot;HASH&quot;)</td></tr>
+<tr><td class="h"><a id="L3492">3492</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">scalar keys %acc ? :</td></tr>
+<tr><td class="h"><a id="L3518">3518</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $memo{$name}</td></tr>
+<tr><td class="h"><a id="L3522">3522</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (exists $root-&gt;{$name}) { }</td></tr>
+<tr><td class="h"><a id="L3526">3526</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $node eq &#39;HASH&#39; and exists $node-&gt;{$part}) { }</td></tr>
+<tr><td class="h"><a id="L3534">3534</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $found</td></tr>
+<tr><td class="h"><a id="L3536">3536</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $found and defined $value</td></tr>
+<tr><td class="h"><a id="L3538">3538</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $value)</td></tr>
+<tr><td class="h"><a id="L3541">3541</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($busy{$name})</td></tr>
+<tr><td class="h"><a id="L3553">3553</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if not defined $str or ref $str or not $str =~ /\$/ or $str =~ /^ENC\[/</td></tr>
+<tr><td class="h"><a id="L3558">3558</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (not defined $spec) { }</td></tr>
+<tr><td class="h"><a id="L3563">3563</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless length $name</td></tr>
+<tr><td class="h"><a id="L3566">3566</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($name =~ /^env:(.+)$/i) { }</td></tr>
+<tr><td class="h"><a id="L3568">3568</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">defined $ENV{$var} ? :</td></tr>
+<tr><td class="h"><a id="L3572">3572</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($ok) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif (defined $default) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($strict) { }</td></tr>
-<tr><td class="h"><a id="L3590">3590</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($r eq &quot;HASH&quot;)</td></tr>
-<tr><td class="h"><a id="L3592">3592</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $seen-&gt;{$addr}++</td></tr>
-<tr><td class="h"><a id="L3595">3595</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($prefix eq &quot;&quot; and $k eq &quot;config_path&quot;)</td></tr>
-<tr><td class="h"><a id="L3599">3599</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">length $prefix ? :</td></tr>
-<tr><td class="h"><a id="L3604">3604</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($r eq &quot;ARRAY&quot;)</td></tr>
-<tr><td class="h"><a id="L3606">3606</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $seen-&gt;{$addr}++</td></tr>
-<tr><td class="h"><a id="L3612">3612</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $r</td></tr>
-<tr><td class="h"><a id="L3761">3761</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $dir</td></tr>
-<tr><td class="h"><a id="L3762">3762</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $dir =~ m[^\/\.\.\/([^/]+)(/.+)?$]</td></tr>
-<tr><td class="h"><a id="L3778">3778</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $host and length $host</td></tr>
-<tr><td class="h"><a id="L3782">3782</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if lc $bare eq &quot;localhost&quot;</td></tr>
-<tr><td class="h"><a id="L3783">3783</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $bare eq &quot;127.0.0.1&quot;</td></tr>
-<tr><td class="h"><a id="L3784">3784</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $bare eq &quot;::1&quot;</td></tr>
-<tr><td class="h"><a id="L3788">3788</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (defined $self-&gt;{&#39;_cached_hostname&#39;})</td></tr>
-<tr><td class="h"><a id="L3793">3793</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if lc $bare eq $self-&gt;{&#39;_cached_hostname&#39;}</td></tr>
-<tr><td class="h"><a id="L3794">3794</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if lc $bare eq $self-&gt;{&#39;_cached_short_hostname&#39;}</td></tr>
-<tr><td class="h"><a id="L3809">3809</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (UNIVERSAL::isa((&amp;CORE::GLOBAL::caller())[0], __PACKAGE__))</td></tr>
-<tr><td class="h"><a id="L3816">3816</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($self-&gt;_load_driver(&quot;File::Slurp::Remote&quot;))</td></tr>
-<tr><td class="h"><a id="L3818">3818</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$logger ? :</td></tr>
-<tr><td class="h"><a id="L3824">3824</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$file_list ? :</td></tr>
-<tr><td class="h"><a id="L3831">3831</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($logger)</td></tr>
-<tr><td class="h"><a id="L3836">3836</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $raw</td></tr>
-<tr><td class="h"><a id="L3838">3838</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($logger)</td></tr>
-<tr><td class="h"><a id="L3843">3843</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $data</td></tr>
-<tr><td class="h"><a id="L3845">3845</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot;)</td></tr>
-<tr><td class="h"><a id="L3847">3847</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$logger ? :</td></tr>
-<tr><td class="h"><a id="L3877">3877</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($@)</td></tr>
-<tr><td class="h"><a id="L3878">3878</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($logger)</td></tr>
-<tr><td class="h"><a id="L3897">3897</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (UNIVERSAL::isa((&amp;CORE::GLOBAL::caller())[0], __PACKAGE__))</td></tr>
-<tr><td class="h"><a id="L3906">3906</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($filename =~ /\.ya?ml$/i) { }</td></tr>
+<tr><td class="h"><a id="L3592">3592</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($r eq &quot;HASH&quot;)</td></tr>
+<tr><td class="h"><a id="L3594">3594</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $seen-&gt;{$addr}++</td></tr>
+<tr><td class="h"><a id="L3597">3597</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($prefix eq &quot;&quot; and $k eq &quot;config_path&quot;)</td></tr>
+<tr><td class="h"><a id="L3601">3601</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">length $prefix ? :</td></tr>
+<tr><td class="h"><a id="L3606">3606</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($r eq &quot;ARRAY&quot;)</td></tr>
+<tr><td class="h"><a id="L3608">3608</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $seen-&gt;{$addr}++</td></tr>
+<tr><td class="h"><a id="L3614">3614</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $r</td></tr>
+<tr><td class="h"><a id="L3763">3763</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $dir</td></tr>
+<tr><td class="h"><a id="L3764">3764</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $dir =~ m[^\/\.\.\/([^/]+)(/.+)?$]</td></tr>
+<tr><td class="h"><a id="L3780">3780</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $host and length $host</td></tr>
+<tr><td class="h"><a id="L3784">3784</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if lc $bare eq &quot;localhost&quot;</td></tr>
+<tr><td class="h"><a id="L3785">3785</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $bare eq &quot;127.0.0.1&quot;</td></tr>
+<tr><td class="h"><a id="L3786">3786</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $bare eq &quot;::1&quot;</td></tr>
+<tr><td class="h"><a id="L3790">3790</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (defined $self-&gt;{&#39;_cached_hostname&#39;})</td></tr>
+<tr><td class="h"><a id="L3795">3795</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if lc $bare eq $self-&gt;{&#39;_cached_hostname&#39;}</td></tr>
+<tr><td class="h"><a id="L3796">3796</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if lc $bare eq $self-&gt;{&#39;_cached_short_hostname&#39;}</td></tr>
+<tr><td class="h"><a id="L3811">3811</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (UNIVERSAL::isa((&amp;CORE::GLOBAL::caller())[0], __PACKAGE__))</td></tr>
+<tr><td class="h"><a id="L3818">3818</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($self-&gt;_load_driver(&quot;File::Slurp::Remote&quot;))</td></tr>
+<tr><td class="h"><a id="L3820">3820</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$logger ? :</td></tr>
+<tr><td class="h"><a id="L3826">3826</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$file_list ? :</td></tr>
+<tr><td class="h"><a id="L3833">3833</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($logger)</td></tr>
+<tr><td class="h"><a id="L3838">3838</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $raw</td></tr>
+<tr><td class="h"><a id="L3840">3840</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($logger)</td></tr>
+<tr><td class="h"><a id="L3845">3845</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless defined $data</td></tr>
+<tr><td class="h"><a id="L3847">3847</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $data ne &quot;HASH&quot;)</td></tr>
+<tr><td class="h"><a id="L3849">3849</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$logger ? :</td></tr>
+<tr><td class="h"><a id="L3879">3879</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($@)</td></tr>
+<tr><td class="h"><a id="L3880">3880</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($logger)</td></tr>
+<tr><td class="h"><a id="L3899">3899</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (UNIVERSAL::isa((&amp;CORE::GLOBAL::caller())[0], __PACKAGE__))</td></tr>
+<tr><td class="h"><a id="L3908">3908</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($filename =~ /\.ya?ml$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($filename =~ /\.json$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($filename =~ /\.xml$/i) { }</td></tr>
 <tr><td class="h"></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">elsif ($filename =~ /\.ini$/i) { }</td></tr>
-<tr><td class="h"><a id="L3909">3909</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $data and ref $data</td></tr>
-<tr><td class="h"><a id="L3915">3915</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($raw =~ /$_XXE_ENTITY/) { }</td></tr>
+<tr><td class="h"><a id="L3911">3911</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $data and ref $data</td></tr>
+<tr><td class="h"><a id="L3917">3917</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if ($raw =~ /$_XXE_ENTITY/) { }</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">elsif ($self-&gt;_load_driver(&#39;XML::Simple&#39;, [&#39;XMLin&#39;])) { }</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">elsif ($self-&gt;_load_driver(&#39;XML::PP&#39;)) { }</td></tr>
-<tr><td class="h"><a id="L3922">3922</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $tree = $pp-&gt;parse(\$raw))</td></tr>
-<tr><td class="h"><a id="L3924">3924</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $data and $data-&gt;{&#39;config&#39;}</td></tr>
-<tr><td class="h"><a id="L3936">3936</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($@)</td></tr>
-<tr><td class="h"><a id="L3939">3939</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$logger ? :</td></tr>
-<tr><td class="h"><a id="L3954">3954</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $key eq &quot;DESTROY&quot;</td></tr>
-<tr><td class="h"><a id="L3969">3969</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;flatten&#39;})</td></tr>
-<tr><td class="h"><a id="L3970">3970</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$sep ne &#39;.&#39; ? :</td></tr>
-<tr><td class="h"><a id="L3971">3971</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if exists $data-&gt;{$dot_key}</td></tr>
-<tr><td class="h"><a id="L3972">3972</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if exists $data-&gt;{$key}</td></tr>
-<tr><td class="h"><a id="L3979">3979</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $val eq &#39;HASH&#39; and exists $val-&gt;{$part}) { }</td></tr>
+<tr><td class="h"><a id="L3924">3924</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $tree = $pp-&gt;parse(\$raw))</td></tr>
+<tr><td class="h"><a id="L3926">3926</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $data and $data-&gt;{&#39;config&#39;}</td></tr>
+<tr><td class="h"><a id="L3938">3938</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($@)</td></tr>
+<tr><td class="h"><a id="L3941">3941</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$logger ? :</td></tr>
+<tr><td class="h"><a id="L3956">3956</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $key eq &quot;DESTROY&quot;</td></tr>
+<tr><td class="h"><a id="L3971">3971</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($self-&gt;{&#39;flatten&#39;})</td></tr>
+<tr><td class="h"><a id="L3972">3972</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$sep ne &#39;.&#39; ? :</td></tr>
+<tr><td class="h"><a id="L3973">3973</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if exists $data-&gt;{$dot_key}</td></tr>
+<tr><td class="h"><a id="L3974">3974</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if exists $data-&gt;{$key}</td></tr>
+<tr><td class="h"><a id="L3981">3981</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (ref $val eq &#39;HASH&#39; and exists $val-&gt;{$part}) { }</td></tr>
 </table>
 </body>
 </html>
