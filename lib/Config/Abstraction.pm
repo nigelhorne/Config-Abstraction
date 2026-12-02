@@ -2279,10 +2279,12 @@ sub _try_config_abstract
 
 	return unless $self->_load_driver('Config::Abstract');
 	# Silence STDERR while Config::Abstract runs, keeping a copy to restore
+	# TODO: Data Flow Anomaly - O~: $old_stderr is duplicated but never explicitly closed (relies on scope exit)
 	open(my $old_stderr, '>&', \*STDERR) or croak(ref($self), ": cannot duplicate STDERR: $!");
 	close STDERR;
 	my $settings = eval { Config::Abstract->new($path) };
 	my $err = $@;
+	# TODO: Data Flow Anomaly - the restoring open() result is not checked; STDERR stays closed if it fails
 	open STDERR, '>&', $old_stderr;
 	# Set even on failure: callers have always seen 'Perl' after this stage
 	$self->{'type'} = 'Perl';
