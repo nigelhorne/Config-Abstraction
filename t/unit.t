@@ -192,6 +192,10 @@ my %ledger = (
 	# encrypt_value()
 	'encrypt_value: returns ENC[AES256GCM,...] token'	=> 1,
 	'encrypt_value: croaks with no encryption key configured'=> 1,
+	# merge_arrays constructor option
+	'new: merge_arrays defaults to the override list first'	=> 1,
+	'new: merge_arrays append keeps the base list first'	=> 1,
+	'new: invalid merge_arrays value croaks'		=> 1,
 );
 
 # ---------------------------------------------------------------------------
@@ -1868,6 +1872,70 @@ subtest 'requires Crypt::AuthEnc::GCM' => sub {
 # Ledger delete is outside the SKIP block: the entry is removed whether or not
 # CryptX is installed, so the ledger assertion never fails on machines without it.
 delete $ledger{'encrypt_value: returns ENC[AES256GCM,...] token'};
+
+# ===========================================================================
+# merge_arrays constructor option
+# POD: default 'prepend' puts the overriding list first; 'append' adds the
+# overriding elements after the base list; any other value croaks.
+# ===========================================================================
+
+subtest 'new() - merge_arrays defaults to the overriding list first' => sub {
+	my $dir = tempdir(CLEANUP => 1);
+	_write_file($dir, 'base.yaml', "plugins:\n  - auth\n  - cache\n");
+	_write_file($dir, 'local.yaml', "plugins:\n  - debug\n");
+	my $cfg = Config::Abstraction->new(
+		config_dirs => [$dir],
+		env_prefix  => $ENV_PREFIX,
+	);
+	is_deeply($cfg->get('plugins'), ['debug', 'auth', 'cache'],
+		'default policy keeps the Hash::Merge order: override first');
+	delete $ledger{'new: merge_arrays defaults to the override list first'};
+};
+
+subtest 'new() - merge_arrays append keeps the base list first' => sub {
+	my $dir = tempdir(CLEANUP => 1);
+	_write_file($dir, 'base.yaml', <<'END_YAML');
+plugins:
+  - auth
+  - cache
+database:
+  hosts:
+    - db1
+  port: 5432
+END_YAML
+	_write_file($dir, 'local.yaml', <<'END_YAML');
+plugins:
+  - debug
+database:
+  hosts:
+    - db2
+  port: 6543
+END_YAML
+	my $cfg = Config::Abstraction->new(
+		config_dirs  => [$dir],
+		env_prefix   => $ENV_PREFIX,
+		merge_arrays => 'append',
+	);
+	is_deeply($cfg->get('plugins'), ['auth', 'cache', 'debug'],
+		'top-level list is base first, override appended');
+	is_deeply($cfg->get('database.hosts'), ['db1', 'db2'],
+		'nested list is base first, override appended');
+	is($cfg->get('database.port'), 6543,
+		'a non-list value is still overridden');
+	delete $ledger{'new: merge_arrays append keeps the base list first'};
+};
+
+subtest 'new() - invalid merge_arrays value croaks' => sub {
+	throws_ok {
+		Config::Abstraction->new(
+			data         => { key => 'value' },
+			config_dirs  => [],
+			merge_arrays => 'sideways',
+		)
+	} qr/invalid merge_arrays value 'sideways': must be 'prepend' or 'append'/,
+		'invalid merge_arrays value croaks';
+	delete $ledger{'new: invalid merge_arrays value croaks'};
+};
 
 # ===========================================================================
 # Ledger assertion - every documented POD state must have been exercised
