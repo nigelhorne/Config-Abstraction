@@ -613,7 +613,9 @@ Options:
     ```
 
     The policy applies wherever two sources are merged by key: `data`, the
-    `data_handle` text, each configuration file tier and included files.  A value
+    `data_handle` text, each configuration file tier (remote ones too) and
+    included files.  An included file is merged under the file that includes it,
+    so with `'append'` its elements come before the including file's.  A value
     from an environment variable or a command-line argument is a single scalar, so
     it replaces the list rather than extending it.  `merge_defaults()` is not
     affected.  Any value other than `'prepend'` or `'append'` croaks.
@@ -1857,12 +1859,6 @@ option documentation in ["new"](#new) for the full list of debugging implication
 ## Version History
 
 Notable changes by release.  Full details are in the `Changes` file.
-
-- **0.44** (unreleased)
-
-    `required` option, `share_dir()`/`share_file()`, `reload()` and `found()`.
-    `merge_arrays => 'append'` keeps a base list in order and adds a later
-    source's elements at the end; the default order is unchanged.
 
 - **0.43** (unreleased)
 

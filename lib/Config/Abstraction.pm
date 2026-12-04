@@ -676,7 +676,9 @@ the overriding elements at the end:
   # plugins is [auth, cache, debug] instead of [debug, auth, cache]
 
 The policy applies wherever two sources are merged by key: C<data>, the
-C<data_handle> text, each configuration file tier and included files.  A value
+C<data_handle> text, each configuration file tier (remote ones too) and
+included files.  An included file is merged under the file that includes it,
+so with C<'append'> its elements come before the including file's.  A value
 from an environment variable or a command-line argument is a single scalar, so
 it replaces the list rather than extending it.  C<merge_defaults()> is not
 affected.  Any value other than C<'prepend'> or C<'append'> croaks.
@@ -3559,12 +3561,20 @@ sub _process_includes
 				label     => $tr,
 				flat_data => { _flatten_keys($inc_own) },
 			};
-			%acc = %{ merge($inc_full, \%acc) };
+			$self->_merge_into(\%acc, $inc_full);
 			push @paths, $tr, @{$inc_paths};
 		}
 	}
 
-	return (\%own, scalar(keys %acc) ? merge(\%own, \%acc) : \%own, \@paths);
+	# The including file is the higher-precedence source, so it is the override.
+	# _merge_into writes into its first argument, so merge into a copy: %own is
+	# returned unmerged as the file's own data.
+	my $full = \%own;
+	if(scalar(keys %acc)) {
+		$full = { %acc };
+		$self->_merge_into($full, \%own);
+	}
+	return (\%own, $full, \@paths);
 }
 
 # Expand ${...} references in every string value of the merged configuration
@@ -3930,7 +3940,7 @@ sub _load_remote_dir
 			label     => $remote_path,
 			flat_data => { _flatten_keys($data) },
 		};
-		%{$merged_ref} = %{ merge($data, $merged_ref) };
+		$self->_merge_into($merged_ref, $data);
 		push @{$merged_ref->{'config_path'}}, $remote_path;
 	}
 }
