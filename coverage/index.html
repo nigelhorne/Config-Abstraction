@@ -158,9 +158,9 @@
 
 <tbody>
 
-<tr class="med"><td><a href="blib-lib-Config-Abstraction-pm.html" title="View coverage line by line" target="_blank">lib/Config/Abstraction.pm</a> <a href="https://github.com/nigelhorne/Config-Abstraction/blob/d80a358d0b2a8d298d9dc4892311059898bb7c92/lib/Config/Abstraction.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="84.8,84.8,84.7,84.8,85.2,86.6,86.7,86.6,86.7,86.7"></canvas></td><td>91.2</td><td>84.9</td><td>70.1</td><td>96.9</td><td><span class="coverage-badge badge-warn" title="Moderate coverage">86.7%</span></td><td class="neutral" title="Previous: 86.7%">&#9679; 0.0%</td></tr>
+<tr class="med"><td><a href="blib-lib-Config-Abstraction-pm.html" title="View coverage line by line" target="_blank">lib/Config/Abstraction.pm</a> <a href="https://github.com/nigelhorne/Config-Abstraction/blob/2e011b4c5310278212bde8a64ab9c854550186d8/lib/Config/Abstraction.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="84.8,84.7,84.8,85.2,86.6,86.7,86.6,86.7,86.7,86.7"></canvas></td><td>91.2</td><td>84.9</td><td>70.7</td><td>96.9</td><td><span class="coverage-badge badge-warn" title="Moderate coverage">86.7%</span></td><td class="positive" title="Previous: 86.7%">&#9650; 0.1%</td></tr>
 <tr class="summary-row nosort"><td colspan="2"><strong>Summary</strong></td><td colspan="2">1 files</td><td colspan="3">Avg: 86%, Low: 0</td></tr>
-<tr class="high nosort"><td><strong>Total</strong></td><td>91.2</td><td>84.9</td><td>70.1</td><td>96.9</td><td colspan="2"><strong>86.7</strong></td></tr>
+<tr class="high nosort"><td><strong>Total</strong></td><td>91.2</td><td>84.9</td><td>70.7</td><td>96.9</td><td colspan="2"><strong>86.7</strong></td></tr>
 </tbody></table>
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em;">
 	<div>
@@ -216,8 +216,8 @@ const dataPoints = [ { x: "2026-11-17T08:50:40-05:00", y: 84.7725162488394, delt
 { x: "2026-12-01T21:12:30-05:00", y: 86.7252931323283, delta: 0.1, url: "https://github.com/nigelhorne/Config-Abstraction/commit/9be611cbf1bdac0db2871c58f5017a6ea6746478", label: "2026-12-01T21:12:30-05:00", pointBackgroundColor: "green", comment: "Release 0.44" },
 { x: "2026-12-03T15:57:34-05:00", y: 86.6448176976649, delta: -0.1, url: "https://github.com/nigelhorne/Config-Abstraction/commit/11dee28fd656a8fd2be79815965c92c9a8f6e829", label: "2026-12-03T15:57:34-05:00", pointBackgroundColor: "red", comment: "Added merge_arrays option" },
 { x: "2026-12-03T20:48:42-05:00", y: 86.6502866502866, delta: 0.0, url: "https://github.com/nigelhorne/Config-Abstraction/commit/896eb07e6e6d66925e65456e63106a140a1cf681", label: "2026-12-03T20:48:42-05:00", pointBackgroundColor: "gray", comment: "Fix Alpine test" },
-{ x: "2026-12-03T21:05:13-05:00", y: 43.3251433251433, delta: -43.3, url: "https://github.com/nigelhorne/Config-Abstraction/commit/d8700f02667ce15c8764f99f147dcda4343a8470", label: "2026-12-03T21:05:13-05:00", pointBackgroundColor: "red", comment: "Bump minimum" },
-{ x: "2026-12-04T02:15:14+00:00", y: 86.6502866502866, delta: 43.3, url: "https://github.com/nigelhorne/Config-Abstraction/commit/d80a358d0b2a8d298d9dc4892311059898bb7c92", label: "2026-12-04T02:15:14+00:00", pointBackgroundColor: "green", comment: "Current run" } ];
+{ x: "2026-12-03T21:05:13-05:00", y: 86.6502866502866, delta: 0.0, url: "https://github.com/nigelhorne/Config-Abstraction/commit/d8700f02667ce15c8764f99f147dcda4343a8470", label: "2026-12-03T21:05:13-05:00", pointBackgroundColor: "gray", comment: "Bump minimum" },
+{ x: "2026-12-04T02:45:53+00:00", y: 86.7321867321867, delta: 0.1, url: "https://github.com/nigelhorne/Config-Abstraction/commit/2e011b4c5310278212bde8a64ab9c854550186d8", label: "2026-12-04T02:45:53+00:00", pointBackgroundColor: "green", comment: "Release 0.45" } ];
 const regressionPoints = linearRegression(dataPoints);
 // Try to register the zoom plugin (handles different UMD builds)
 (function registerZoomPlugin(){
@@ -688,100 +688,14 @@ function refresh(){
 
 <p><center>Use mouse wheel or pinch to zoom; drag to pan</center></p>
 <p>No issues active on <a href="https://rt.cpan.org/Public/Dist/Display.html?Name=Config-Abstraction">RT</a></p>
-<h2>CPAN Testers Failures for Config-Abstraction 0.44</h2>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-	const toggleFail = document.getElementById('toggleFail');
-	const toggleUnknown = document.getElementById('toggleUnknown');
-	const toggleNA = document.getElementById('toggleNA');
-	const toggleNew = document.getElementById('toggleNew');
-
-	function update() {
-		document.querySelectorAll('tr').forEach(row => {
-			// Skip header rows
-			if(row.querySelector('th')) return;
-
-			// Determine row status
-			const isFail = row.classList.contains('cpan-fail');
-			const isUnknown = row.classList.contains('cpan-unknown');
-			const isNA = row.classList.contains('cpan-na');
-			const isNew = !!row.querySelector('.new-failure');
-
-			// Decide whether to show the row
-			let show = true;
-
-			if(toggleFail && !toggleFail.checked && isFail) show = false;
-			if(toggleUnknown && !toggleUnknown.checked && isUnknown) show = false;
-			if(toggleNA && !toggleNA.checked && isNA) show = false;
-			if(toggleNew && toggleNew.checked && !isNew) show = false;
-
-			row.style.display = show ? '' : 'none';
-		});
-	}
-
-	[toggleFail, toggleUnknown, toggleNA, toggleNew].forEach(cb => {
-		if(cb) cb.addEventListener('change', update);
-	});
-
-	update();
-});
-</script>
-
-
-<p><em>Showing one failure per OS/Perl combination.</em></p>
-<div style="margin-bottom: 0.5em;">
-	<label>
-		<input type="checkbox" id="toggleFail" checked>
-		FAIL
-	</label>
-	<label style="margin-left: 1em;">
-		<input type="checkbox" id="toggleUnknown">
-		UNKNOWN
-	</label>
-	<label style="margin-left: 1em;">
-		<input type="checkbox" id="toggleNA">
-		NA
-	</label>
-	<label style="margin-left: 1em;">
-		<input type="checkbox" id="toggleNew">
-		NEW only
-	</label>
-</div>
-
-<table class="sortable-table" data-sort-col="0" data-sort-order="asc" data-table-id="cpan">
-<thead>
-<tr>
-	<th class="sortable" onclick="sortTable(this, 0)" data-sort-type="date">
-		<span class="label">Date</span> <span class="arrow">&#x25B2;</span>
-	</th>
-	<th class="sortable" onclick="sortTable(this, 1)">
-		<span class="label">OS</span> <span class="arrow">&#x25B2;</span>
-	</th>
-	<th class="sortable" onclick="sortTable(this, 2)">
-		<span class="label">Perl</span> <span class="arrow">&#x25B2;</span>
-	</th>
-	<th class="sortable" onclick="sortTable(this, 3)">
-		<span class="label">Reporter</span> <span class="arrow">&#x25B2;</span>
-	</th>
-	<th class="sortable" onclick="sortTable(this, 4)" title="Marks failures that did not occur in the previous release. The same OS, Perl version, architecture, and platform were passing before.">
-		<span class="label">New</span> <span class="arrow">&#x25B2;</span>
-	</th>
-	<th>Report</th>
-	<th>Repro</th>
-</tr>
-</thead>
-<tbody>
-
-<tr class="cpan-fail"><td>2026-12-03T11:05:00Z</td><td>freebsd</td><td>5.45.6</td><td>Carlos Guevara</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/72233c7e-ef09-11f1-8047-8e492b365215" target="_blank">View</a></td><td></td></tr>
-</tbody></table>
+<p>No <A HREF="https://fast2-matrix.cpantesters.org/?dist=Config-Abstraction+0.45">CPAN Testers</A> failures reported for Config-Abstraction 0.45</p>
 <h2>Mutation Report</h2>
 <h3>Mutation Summary</h3>
 <ul>
-<li><b>Score</b>: 78.01%</li>
-<li><b>Total</b>: 473</li>
+<li><b>Score</b>: 78.06%</li>
+<li><b>Total</b>: 474</li>
 <li><b>Killed</b>: 
-369
+370
 </li>
 <li><b>Survived</b>: 
 104
@@ -807,7 +721,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </thead>
 <tbody>
 
-<tr class="med"><td><a href="mutation_html/lib/Config/Abstraction.pm.html" title="View mutation line by line" target="_blank">lib/Config/Abstraction.pm</a> <a href="https://github.com/nigelhorne/Config-Abstraction/blob/d80a358d0b2a8d298d9dc4892311059898bb7c92/lib/Config/Abstraction.pm" class="icon-link" title="View source on GitHub">&#128269;</a></td><td>473</td><td>369</td><td>104</td><td>0</td><td><span class="coverage-badge badge-warn" title="Moderate">78.0%</span></td><td><span class="coverage-badge badge-bad" title="Needs improvement">499</span></td><td><span class="coverage-badge badge-good" title="Excellent">91.2%</span> / <span class="coverage-badge badge-warn" title="Moderate">84.9%</span> / <span class="coverage-badge badge-good" title="Excellent">99.1%</span></td><td><span class="coverage-badge badge-good" title="Low duplication">0.0%</span></td></tr>
+<tr class="med"><td><a href="mutation_html/lib/Config/Abstraction.pm.html" title="View mutation line by line" target="_blank">lib/Config/Abstraction.pm</a> <a href="https://github.com/nigelhorne/Config-Abstraction/blob/2e011b4c5310278212bde8a64ab9c854550186d8/lib/Config/Abstraction.pm" class="icon-link" title="View source on GitHub">&#128269;</a></td><td>474</td><td>370</td><td>104</td><td>0</td><td><span class="coverage-badge badge-warn" title="Moderate">78.1%</span></td><td><span class="coverage-badge badge-bad" title="Needs improvement">499</span></td><td><span class="coverage-badge badge-good" title="Excellent">91.2%</span> / <span class="coverage-badge badge-warn" title="Moderate">84.9%</span> / <span class="coverage-badge badge-good" title="Excellent">99.1%</span></td><td><span class="coverage-badge badge-good" title="Low duplication">0.0%</span></td></tr>
 </tbody></table>
 
 <h2>Structural Coverage (Approximate)</h2>
@@ -818,11 +732,11 @@ Branch Coverage: 84.85% (689 / 812)<br>
 </div>
 <h2>Executive Summary</h2>
 <div class='summary'>
-Tests execute 91.24% of the code but detect only 78.01% of injected faults.
+Tests execute 91.24% of the code but detect only 78.06% of injected faults.
 </div>
 <footer>
 	<p>Project: <a href="https://github.com/nigelhorne/Config-Abstraction">Config-Abstraction</a></p>
-	<p><em>Last updated: 2026-12-04 02:15:02 - <a href="https://github.com/nigelhorne/Config-Abstraction/commit/d80a358d0b2a8d298d9dc4892311059898bb7c92">commit <code>d80a358</code></a></em></p>
+	<p><em>Last updated: 2026-12-04 02:19:14 - <a href="https://github.com/nigelhorne/Config-Abstraction/commit/2e011b4c5310278212bde8a64ab9c854550186d8">commit <code>2e011b4</code></a></em></p>
 	<p style="float: right; font-size: 0.85em; color: #999;">Powered by <a href="https://metacpan.org/dist/App-Test-Generator">App::Test::Generator 0.46</a></p>
 </footer>
 </body>
