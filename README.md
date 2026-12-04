@@ -4,7 +4,7 @@ Config::Abstraction - Merge and manage configuration data from different sources
 
 ## Version
 
-Version 0.44
+Version 0.45
 
 ## Synopsis
 

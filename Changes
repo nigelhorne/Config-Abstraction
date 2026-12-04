@@ -1,6 +1,6 @@
 Revision history for Config::Abstraction - Merge and manage configuration data from different sources
 
-0.45
+0.45	Thu Dec  3 09:15:09 PM EST 2026
 	[ Behaviour Changes ]
 	- The minimum Perl is now 5.26.0 (was 5.10.0).  Params::Validate::Strict 0.40
 	  onwards needs 5.26, so a normal installation already failed on older Perls.
