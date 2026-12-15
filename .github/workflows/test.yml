@@ -73,3 +73,8 @@ jobs:
         #   curl -Os https://uploader.codecov.io/latest/macos/codecov
         #   chmod +x codecov
         #   ./codecov -t ${{ secrets.CODECOV_TOKEN }}
+      # cpanm only says "Configure failed"; the reason is in its build log
+      - name: Show why a configure step failed (Windows)
+        if: runner.os == 'Windows' && failure()
+        shell: pwsh
+        run: Get-ChildItem "$env:USERPROFILE\.cpanm\work\*\build.log" | Select-String -Pattern 'Configure failed' -Context 60,0 | Select-Object -First 3
