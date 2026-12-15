@@ -3531,7 +3531,10 @@ sub _process_includes
 		}
 
 		foreach my $t (@targets) {
-			my $tr = Cwd::abs_path($t);
+			# Test the name first: Cwd::abs_path() dies on a file that does not
+			# exist on some older Perls (seen on 5.10 on Windows) instead of
+			# returning undef.
+			my $tr = -f $t ? Cwd::abs_path($t) : undef;
 			if(!defined($tr) || !-f $tr) {
 				Carp::carp(ref($self) . ": $key '$inc' in $path not found") if($t eq $target);
 				next;
