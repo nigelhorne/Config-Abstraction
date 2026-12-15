@@ -38,10 +38,11 @@ jobs:
         with:
           perl-version: ${{ matrix.perl }}
       - run: perl -V
-      # Test::Deep 1.202 and later need Perl 5.12; Test::Most pulls it in
+      # Test::Deep 1.202 and later need Perl 5.12; Test::Most pulls it in.
+      # A URL, because cpanm on Windows cannot look up an old version by number.
       - name: Pin Test::Deep for old Perl
         if: matrix.perl == '5.10'
-        run: cpanm -iqn 'Test::Deep@1.130'
+        run: cpanm -iqn http://backpan.perl.org/authors/id/R/RJ/RJBS/Test-Deep-1.130.tar.gz
       - name: Install Dependencies
         env:
           AUTOMATED_TESTING: 1

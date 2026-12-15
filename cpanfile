@@ -16,7 +16,7 @@ requires 'Hash::Flatten', '0.05';   # earlier versions mishandle keys containing
 requires 'Hash::Merge';
 requires 'JSON::MaybeXS';
 requires 'JSON::Parse';
-requires 'MIME::Base64';
+requires 'MIME::Base64', '3.11';   # encode_base64url and decode_base64url; Perl 5.10 ships 3.08
 requires 'Params::Get', '0.15';
 requires 'Params::Validate::Strict', '0.44';
 requires 'Pod::Usage';

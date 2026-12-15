@@ -1274,7 +1274,8 @@ sub _decrypt_enc_value
 
 	# Decode and validate payload length before requiring CryptX: a structurally
 	# invalid token should be rejected regardless of whether the crypto library
-	# is installed.  MIME::Base64 is a core module and always available.
+	# is installed.  MIME::Base64 is a core module, but encode_base64url and
+	# decode_base64url need 3.11, which is newer than the one in Perl 5.10.
 	require MIME::Base64;
 	my $raw = MIME::Base64::decode_base64url($b64);
 

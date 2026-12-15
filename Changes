@@ -5,6 +5,9 @@ Revision history for Config::Abstraction - Merge and manage configuration data f
 	- The minimum Perl is 5.10.0 again (was 5.26.0).
 	- TOML::Tiny is only a prerequisite from Perl 5.18, which it needs.
 	  On older perls TOML files are skipped unless you install it.
+	- MIME::Base64 3.11 or later is required: encode_base64url and
+	  decode_base64url are missing from the 3.08 that Perl 5.10 ships, so
+	  encrypting and decrypting values failed there.
 
 0.45	Thu Dec  3 09:15:09 PM EST 2026
 	[ Behaviour Changes ]

@@ -48,7 +48,7 @@ WriteMakefile(
 		'XML::PP' => 0.06,
 		'File::Spec' => 0,
 		'Hash::Merge'	=> 0,
-		'MIME::Base64' => 0,
+		'MIME::Base64' => '3.11',	# encode_base64url and decode_base64url; Perl 5.10 ships 3.08
 		'Hash::Flatten'	=> '0.05',	# earlier versions mishandle keys containing dots
 		'Params::Validate::Strict' => 0.44,
 		'Pod::Usage' => 0,
