@@ -1,6 +1,6 @@
 # Generated from Makefile.PL using makefilepl2cpanfile
 
-requires 'perl', '5.26.0';
+requires 'perl', '5.10.0';
 
 requires 'Carp';
 requires 'Config::Auto';
@@ -18,12 +18,12 @@ requires 'JSON::MaybeXS';
 requires 'JSON::Parse';
 requires 'MIME::Base64';
 requires 'Params::Get', '0.15';
-requires 'Params::Validate::Strict', '0.37';
+requires 'Params::Validate::Strict', '0.44';
 requires 'Pod::Usage';
 requires 'Readonly';   # used at module load time for AES-256-GCM size constants
 requires 'Scalar::Util';
 requires 'Sys::Hostname';
-requires 'TOML::Tiny';
+requires 'TOML::Tiny';   # TOML::Tiny needs 5.18
 requires 'XML::PP', '0.06';
 requires 'YAML::XS', '0.80';   # _sanitize_yaml_values guards against !!perl/code in any version
 recommends 'Config::General';   # Apache-style *.conf files
@@ -42,11 +42,11 @@ on 'test' => sub {
 	requires 'POSIX';
 	requires 'Test::DescribeMe';
 	requires 'Test::Memory::Cycle';
-	requires 'Test::Mockingbird', '0.12';
+	requires 'Test::Mockingbird', '0.15';
 	requires 'Test::Most';
 	requires 'Test::Needs';
-	requires 'Test::Permissions';
-	requires 'Test::Returns', '0.03';
+	requires 'Test::Permissions', '0.001.4';
+	requires 'Test::Returns', '0.05';
 	requires 'Test::TempDir::Tiny';
 	requires 'Test::Without::Module';
 	requires 'autodie';

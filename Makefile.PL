@@ -19,7 +19,7 @@ WriteMakefile(
 	((defined($ExtUtils::MakeMaker::VERSION) && ($ExtUtils::MakeMaker::VERSION >= 6.3002))
 		? ('LICENSE'=> 'gpl_2')
 		: ()),
-	MIN_PERL_VERSION => '5.26.0',	# Params::Validate::Strict 0.40 onwards needs 5.26
+	MIN_PERL_VERSION => '5.10.0',
 	PL_FILES => {},
 	CONFIGURE_REQUIRES => {
 		'ExtUtils::MakeMaker' => 6.64,	# Minimum version for TEST_REQUIRES
@@ -50,11 +50,11 @@ WriteMakefile(
 		'Hash::Merge'	=> 0,
 		'MIME::Base64' => 0,
 		'Hash::Flatten'	=> '0.05',	# earlier versions mishandle keys containing dots
-		'Params::Validate::Strict' => 0.37,
+		'Params::Validate::Strict' => 0.44,
 		'Pod::Usage' => 0,
 		'Scalar::Util' => 0,
 		'Sys::Hostname' => 0,
-		'TOML::Tiny' => 0,
+		($] >= 5.018 ? ('TOML::Tiny' => 0) : ()),	# TOML::Tiny needs 5.18
 		'YAML::XS' => '0.80',	# _sanitize_yaml_values guards against !!perl/code in any version
 	}, META_MERGE => {
 		'meta-spec' => { version => 2 },
@@ -101,11 +101,11 @@ WriteMakefile(
 		'Test::Memory::Cycle' => 0,
 		'Errno' => 0,
 		'Fcntl' => 0,
-		'Test::Mockingbird' => 0.12,
+		'Test::Mockingbird' => 0.15,
 		'Test::Most' => 0,
 		'Test::Needs' => 0,
-		'Test::Permissions' => 0,
-		'Test::Returns' => 0.03,
+		'Test::Permissions' => '0.001.4',
+		'Test::Returns' => 0.05,
 		'Test::TempDir::Tiny' => 0,
 		'Test::Without::Module' => 0,
 	}, clean => { FILES => 'Config-Abstraction-*' },

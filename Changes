@@ -1,5 +1,11 @@
 Revision history for Config::Abstraction - Merge and manage configuration data from different sources
 
+0.46
+	[ Behaviour Changes ]
+	- The minimum Perl is 5.10.0 again (was 5.26.0).
+	- TOML::Tiny is only a prerequisite from Perl 5.18, which it needs.
+	  On older perls TOML files are skipped unless you install it.
+
 0.45	Thu Dec  3 09:15:09 PM EST 2026
 	[ Behaviour Changes ]
 	- The minimum Perl is now 5.26.0 (was 5.10.0).  Params::Validate::Strict 0.40
