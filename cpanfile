@@ -23,7 +23,7 @@ requires 'Pod::Usage';
 requires 'Readonly';   # used at module load time for AES-256-GCM size constants
 requires 'Scalar::Util';
 requires 'Sys::Hostname';
-requires 'TOML::Tiny';   # TOML::Tiny needs 5.18
+requires 'TOML::Tiny' if $] >= 5.018;   # TOML::Tiny needs 5.18
 requires 'XML::PP', '0.06';
 requires 'YAML::XS', '0.80';   # _sanitize_yaml_values guards against !!perl/code in any version
 recommends 'Config::General';   # Apache-style *.conf files
