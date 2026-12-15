@@ -37,6 +37,11 @@ jobs:
         uses: shogo82148/actions-setup-perl@v1.44.6
         with:
           perl-version: ${{ matrix.perl }}
+          # The default Windows build of 5.40 cannot load the XS modules it
+          # compiles ("loadable library and perl binaries are mismatched"),
+          # which stops DateTime::Locale from configuring.  Upstream:
+          # https://github.com/shogo82148/actions-setup-perl/issues/2310
+          distribution: ${{ (runner.os == 'Windows' && matrix.perl == '5.40') && 'strawberry' || 'default' }}
       - run: perl -V
       # Test::Deep 1.202 and later need Perl 5.12; Test::Most pulls it in.
       # A URL, because cpanm on Windows cannot look up an old version by number.
